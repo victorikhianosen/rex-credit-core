@@ -1,9 +1,0 @@
-
-services:
-  api:
-    build:
-      context: .
-    ports:
-      - 9691:8000
-    environment:
-      - ENV=VALUE
