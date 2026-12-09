@@ -11,6 +11,11 @@ services:
     # that's where DB_*, APP_URL, APP_KEY, etc. belong, not in this file.
     env_file:
       - stack.env
+    # The database lives on the host itself (127.0.0.1:3306), not in this stack —
+    # from inside the container that's host.docker.internal, not 127.0.0.1 (which
+    # would just be the container itself). Works on Linux too via host-gateway.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - app-storage:/var/www/html/storage
 
