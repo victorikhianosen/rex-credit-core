@@ -45,4 +45,9 @@ return [
         ],
     ],
 
+    // Require2FA middleware and UserController@login check this to decide whether
+    // staff must set up/verify Google Authenticator. Set TWO_FA_ENABLED=false in
+    // .env to turn 2FA off for all admin/staff users.
+    'two_fa_enabled' => env('TWO_FA_ENABLED', true),
+
 ];
