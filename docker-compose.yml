@@ -4,6 +4,9 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
+    # Give a running queue job (EOD can take up to 1h) time to finish before a
+    # deploy/restart stops the container. Must exceed supervisord stopwaitsecs.
+    stop_grace_period: 65m
     # The database lives in the server's own (non-Docker) MySQL, which only listens
     # on 127.0.0.1. Host networking lets the container reach it at 127.0.0.1:3306
     # without exposing MySQL to the internet. The app itself binds to 127.0.0.1 too

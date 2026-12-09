@@ -1,0 +1,44 @@
+name: Deploy to server
+
+# Every push to main is deployed to https://rexcredit.victorikhianosen.com
+# The server pulls main, rebuilds the Docker container, runs migrations,
+# restarts the queue workers and health-checks the site
+# (script: /usr/local/bin/rex-credit-deploy on the server).
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+# Never run two deploys at once, and never cancel one halfway (migrations).
+concurrency:
+  group: deploy-server
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    # A deploy waits for running queue jobs (end of day can take up to 1h) to finish.
+    timeout-minutes: 90
+    steps:
+      - name: Deploy over SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "::error::Repository secret DEPLOY_SSH_KEY is not set"
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Server host key, pinned so the runner can't be pointed at an impostor.
+          echo "77.216.164.109 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINpyzkCNVUHO3r8LoSq9xcelQYgmElTpSMFqyV/pfg12" > ~/.ssh/known_hosts
+          # The key is locked on the server to run only the deploy script.
+          ssh -i ~/.ssh/deploy_key \
+              -o StrictHostKeyChecking=yes \
+              -o ServerAliveInterval=30 \
+              root@77.216.164.109
