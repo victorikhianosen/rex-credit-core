@@ -24,7 +24,7 @@ class StaffController extends Controller
     {
 
         $company = Company::find(auth()->user()->company_id);
-        $allstaff = Staff::with(["role", "user"])->where("company_id", auth()->user()->company_id)->get();
+        $allstaff = Staff::with(["role", "user"])->where("company_id", auth()->user()->company_id)->latest()->get();
         return view('staff.view_staff_account', ["company" => $company, "allstaff" => $allstaff]);
     }
 
