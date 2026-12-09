@@ -44,3 +44,6 @@ config/*
 //I want to ignore app/public
 app/public/*
 /build
+
+# Docker stack secrets (written by Portainer / created on the server)
+stack.env
