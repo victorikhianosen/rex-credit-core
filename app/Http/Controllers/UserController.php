@@ -416,13 +416,15 @@ class UserController extends Controller
 
                 $user = User::find(Auth::user()->id);
 
-                // Redirect through 2FA before granting access
-                if ($user->needsTotpSetup()) {
-                    return redirect('/2fa/setup');
-                }
+                // Redirect through 2FA before granting access (unless disabled globally)
+                if (config('auth.two_fa_enabled', true)) {
+                    if ($user->needsTotpSetup()) {
+                        return redirect('/2fa/setup');
+                    }
 
-                if ($user->hasTotpEnabled()) {
-                    return redirect('/2fa/verify');
+                    if ($user->hasTotpEnabled()) {
+                        return redirect('/2fa/verify');
+                    }
                 }
 
                 // Legacy path: 2FA not yet enforced on this account (should not happen

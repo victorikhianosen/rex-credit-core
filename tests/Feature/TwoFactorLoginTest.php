@@ -13,6 +13,8 @@ class TwoFactorLoginTest extends TestCase
 
     public function test_full_login_with_2fa_already_enabled_reaches_home(): void
     {
+        config(['auth.two_fa_enabled' => true]);
+
         $t = Tenant::create();
 
         $secret = (new Google2FA())->generateSecretKey();
@@ -41,6 +43,8 @@ class TwoFactorLoginTest extends TestCase
 
     public function test_verify_ignores_a_stale_portal_intended_url(): void
     {
+        config(['auth.two_fa_enabled' => true]);
+
         $t = Tenant::create();
 
         $secret = (new Google2FA())->generateSecretKey();
@@ -64,5 +68,27 @@ class TwoFactorLoginTest extends TestCase
 
         $verify->assertSessionHasNoErrors();
         $verify->assertRedirect('/home');
+    }
+
+    public function test_login_skips_2fa_entirely_when_disabled_globally(): void
+    {
+        config(['auth.two_fa_enabled' => false]);
+
+        $t = Tenant::create();
+
+        $secret = (new Google2FA())->generateSecretKey();
+        $t->user->two_factors_auth = true;
+        $t->user->totp_secret = $secret;
+        $t->user->totp_confirmed_at = now();
+        $t->user->save();
+
+        $login = $this->post('/login', [
+            'email' => $t->user->email,
+            'password' => 'secret',
+        ]);
+
+        $login->assertRedirect('/home');
+
+        config(['auth.two_fa_enabled' => true]);
     }
 }

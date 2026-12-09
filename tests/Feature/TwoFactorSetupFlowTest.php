@@ -13,6 +13,8 @@ class TwoFactorSetupFlowTest extends TestCase
 
     public function test_enable_2fa_then_logout_then_login_again_with_code(): void
     {
+        config(['auth.two_fa_enabled' => true]);
+
         $t = Tenant::create();
 
         $login = $this->post('/login', [
@@ -54,6 +56,8 @@ class TwoFactorSetupFlowTest extends TestCase
 
     public function test_reloading_setup_page_before_confirming_invalidates_first_qr_code(): void
     {
+        config(['auth.two_fa_enabled' => true]);
+
         $t = Tenant::create();
 
         $this->post('/login', ['email' => $t->user->email, 'password' => 'secret']);
