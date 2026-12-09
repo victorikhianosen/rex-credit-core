@@ -52,15 +52,24 @@ class MyLogsController extends Controller
     /** @return string[] */
     private function logFiles(): array
     {
+        // The dated *-YYYY-MM-DD.log files come from the app's own 'daily' channels
+        // (http, external, offers). The undated laravel.log/http.log/etc. are what
+        // Laravel's default 'single' driver writes to (e.g. LOG_CHANNEL=stack's
+        // default ['single'] channel) — without these, every Log::error()/warning()
+        // call that isn't explicitly routed to a named channel is invisible here.
         $files = array_merge(
             glob(storage_path('logs/laravel-*.log')) ?: [],
             glob(storage_path('logs/http-*.log')) ?: [],
             glob(storage_path('logs/external-api-*.log')) ?: [],
+            glob(storage_path('logs/laravel.log')) ?: [],
+            glob(storage_path('logs/http.log')) ?: [],
+            glob(storage_path('logs/external.log')) ?: [],
+            glob(storage_path('logs/offers.log')) ?: [],
         );
-        $files = array_map('basename', $files);
-        rsort($files); // newest date first, and groups each prefix together
+        $files = array_unique(array_map('basename', $files));
+        usort($files, fn ($a, $b) => filemtime(storage_path("logs/{$b}")) <=> filemtime(storage_path("logs/{$a}")));
 
-        return $files;
+        return array_values($files);
     }
 
     /**
