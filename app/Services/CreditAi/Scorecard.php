@@ -16,6 +16,14 @@ final class Scorecard
     public function score(array $features, ?array $config = null): array
     {
         $config ??= (array) config('credit_ai.scorecard');
+
+        if (empty($config['factors']) || empty($config['pdo']) || !isset($config['base_points'], $config['base_odds'])) {
+            throw new \RuntimeException(
+                'credit_ai.scorecard is not configured (base_points/factors/base_odds/pdo) — '
+                .'automated risk scoring cannot run until the credit team supplies these values.'
+            );
+        }
+
         $points = (float) $config['base_points'];
         $contributions = [];
         $missing = [];

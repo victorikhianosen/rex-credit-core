@@ -27,23 +27,47 @@ final class RiskEngine
     {
         $model = $this->champion($companyId);
 
-        if ($model) {
-            $logistic = LogisticModel::fromArray(json_decode($model->feature_names, true), json_decode($model->params, true));
-            $pd = $logistic->predict($features);
-            $reasons = array_slice(array_keys(array_filter($logistic->contributions($features), fn ($c) => $c > 0)), 0, 3);
-            $modelInfo = ['kind' => 'logistic', 'id' => (int) $model->id, 'version' => $model->version];
-            $score = null;
-        } else {
-            $card = $this->scorecard->score($features);
-            $pd = $card['pd'];
-            $reasons = $card['reasons'];
-            $score = $card['score'];
-            $modelInfo = ['kind' => 'scorecard', 'id' => null, 'version' => 'config', 'missing' => $card['missing']];
+        try {
+            if ($model) {
+                $logistic = LogisticModel::fromArray(json_decode($model->feature_names, true), json_decode($model->params, true));
+                $pd = $logistic->predict($features);
+                $reasons = array_slice(array_keys(array_filter($logistic->contributions($features), fn ($c) => $c > 0)), 0, 3);
+                $modelInfo = ['kind' => 'logistic', 'id' => (int) $model->id, 'version' => $model->version];
+                $score = null;
+            } else {
+                $card = $this->scorecard->score($features);
+                $pd = $card['pd'];
+                $reasons = $card['reasons'];
+                $score = $card['score'];
+                $modelInfo = ['kind' => 'scorecard', 'id' => null, 'version' => 'config', 'missing' => $card['missing']];
+            }
+
+            $appetite = (array) config('credit_ai.risk_appetite');
+            if (!isset($appetite['approve_max_pd'], $appetite['conditional_max_pd'])) {
+                throw new \RuntimeException(
+                    'credit_ai.risk_appetite is not configured (approve_max_pd/conditional_max_pd) — '
+                    .'automated recommendation cannot run until the credit team supplies these values.'
+                );
+            }
+        } catch (\Throwable $e) {
+            // No scored PD without real business config (scorecard bands, risk-appetite
+            // thresholds) — surface this plainly rather than fabricate a risk grade or
+            // crash the whole memo. The officer is told explicitly to review by hand.
+            return [
+                'pd' => null,
+                'grade' => 'Unrated',
+                'score' => null,
+                'model' => ['kind' => 'unavailable', 'id' => null, 'version' => null],
+                'reasons' => [],
+                'recommendation' => 'Manual Review Required',
+                'basis' => ['Automated risk scoring unavailable: '.$e->getMessage()],
+                'knockouts' => array_column(PolicyEngine::knockouts($policyResults), 'text'),
+                'conditions' => array_column(PolicyEngine::conditions($policyResults), 'text'),
+            ];
         }
 
         $knockouts = PolicyEngine::knockouts($policyResults);
         $conditions = PolicyEngine::conditions($policyResults);
-        $appetite = (array) config('credit_ai.risk_appetite');
 
         $basis = [];
         if ($knockouts) {

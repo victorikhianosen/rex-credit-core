@@ -133,7 +133,7 @@ class MemoPipeline
 
         $promptInputs = [
             'risk' => $risk,
-            'pd_pct' => round($risk['pd'] * 100, 2),
+            'pd_pct' => $risk['pd'] === null ? null : round($risk['pd'] * 100, 2),
             'calc' => $calc,
             'facts' => $this->masker->mask($facts),
             'features' => $features,
@@ -155,8 +155,9 @@ class MemoPipeline
             Log::warning('Credit AI: memo writing unavailable, falling back to a computed-only memo', ['loan_application_id' => $application->id, 'error' => $e->getMessage()]);
             $aiDegraded = true;
             $structured = null;
+            $pdText = $risk['pd'] === null ? 'unavailable' : round($risk['pd'] * 100, 2).'%';
             $memo = "AI narrative unavailable right now (credit AI service error). Figures below are computed directly from the application data.\n\n"
-                ."Risk grade: {$risk['grade']}\nProbability of default: ".round($risk['pd'] * 100, 2)."%\n\n"
+                ."Risk grade: {$risk['grade']}\nProbability of default: {$pdText}\n\n"
                 .'Policy findings: '.(empty($policyResults) ? 'none' : implode('; ', array_map(fn ($p) => $p['text'] ?? $p['id'] ?? '', $policyResults)));
             $result = new LlmResult($memo, 'fallback/no-ai', null, null, 0.0, 0, null);
         }
