@@ -4,44 +4,27 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
-    ports:
-      - "8000:8000"
+    # The database lives in the server's own (non-Docker) MySQL, which only listens
+    # on 127.0.0.1. Host networking lets the container reach it at 127.0.0.1:3306
+    # without exposing MySQL to the internet. The app itself binds to 127.0.0.1 too
+    # (see APP_HOST/APP_PORT), so only nginx on this server can reach it.
+    network_mode: host
     # Portainer writes whatever you fill in under "Environment variables" on the
-    # stack form to this file on the server and passes it to the container —
-    # that's where APP_KEY, APP_URL, etc. belong, not in this file. DB_* below
-    # points the app at the "db" service in this same stack, not stack.env, so
-    # it can't drift from what the db service is actually running as.
+    # stack form to this file and passes it to the container — APP_KEY, APP_URL,
+    # mail/S3 keys etc. belong there, not in this file.
     env_file:
       - stack.env
     environment:
+      APP_HOST: ${APP_HOST:-127.0.0.1}
+      APP_PORT: ${APP_PORT:-8001}
       DB_CONNECTION: mysql
-      DB_HOST: db
+      DB_HOST: 127.0.0.1
       DB_PORT: 3306
-      DB_DATABASE: ${DB_DATABASE:-rex_credit}
-      DB_USERNAME: ${DB_USERNAME:-rex_credit}
+      DB_DATABASE: ${DB_DATABASE:-rexcredit}
+      DB_USERNAME: ${DB_USERNAME:-rexcredit}
       DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in the stack's Environment variables}
-    depends_on:
-      db:
-        condition: service_healthy
     volumes:
       - app-storage:/var/www/html/storage
 
-  db:
-    image: mysql:8.0
-    restart: unless-stopped
-    environment:
-      MYSQL_DATABASE: ${DB_DATABASE:-rex_credit}
-      MYSQL_USER: ${DB_USERNAME:-rex_credit}
-      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in the stack's Environment variables}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-${DB_PASSWORD}}
-    volumes:
-      - db-data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${DB_ROOT_PASSWORD:-${DB_PASSWORD}}"]
-      interval: 5s
-      timeout: 5s
-      retries: 20
-
 volumes:
   app-storage:
-  db-data:

@@ -36,9 +36,6 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
-config/*
-!config/approvals.php
-!config/approvals.php
 .codegpt
 
 //I want to ignore app/public
