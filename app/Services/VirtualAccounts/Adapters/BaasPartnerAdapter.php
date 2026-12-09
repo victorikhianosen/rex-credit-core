@@ -39,7 +39,11 @@ class BaasPartnerAdapter implements VirtualAccountProviderInterface
             $missing[] = 'account_name or first_name/last_name';
         }
         if ($missing) {
-            throw new \InvalidArgumentException('Missing required fields: ' . implode(', ', $missing));
+            // Every other failure path below returns ['error' => ...] — callers (as far up
+            // as BusinessController::store()) check that key, not a try/catch, so throwing
+            // here instead escaped uncaught all the way to a 500 (e.g. a business whose
+            // borrower/business record has no company_id or branch_id set).
+            return ['error' => 'Missing required fields: ' . implode(', ', $missing)];
         }
 
         [$first, $last] = $this->names($data);
