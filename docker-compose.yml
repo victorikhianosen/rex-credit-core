@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    # Portainer writes whatever you fill in under "Environment variables" on the
+    # stack form to this file on the server and passes it to the container —
+    # that's where DB_*, APP_URL, APP_KEY, etc. belong, not in this file.
+    env_file:
+      - stack.env
+    volumes:
+      - app-storage:/var/www/html/storage
+
+volumes:
+  app-storage:
