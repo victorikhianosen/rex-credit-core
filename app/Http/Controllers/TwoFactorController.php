@@ -65,7 +65,7 @@ class TwoFactorController extends Controller
             return redirect('/2fa/setup')->withErrors(['otp' => 'Session expired. Please scan the QR code again.']);
         }
 
-        $valid = $this->google2fa->verifyKey($secret, $request->otp, 1);
+        $valid = $this->google2fa->verifyKey($secret, $request->otp, 3);
 
         if (!$valid) {
             return back()->withErrors(['otp' => 'Invalid code. Please try again.']);
@@ -120,7 +120,7 @@ class TwoFactorController extends Controller
             return redirect('/2fa/setup');
         }
 
-        $valid  = $this->google2fa->verifyKey($secret, $request->otp, 1);
+        $valid  = $this->google2fa->verifyKey($secret, $request->otp, 3);
 
         if (!$valid) {
             session(['2fa_attempts' => $attempts + 1]);
@@ -137,7 +137,11 @@ class TwoFactorController extends Controller
             'message'  => 'Staff login completed (2FA verified).',
         ], $request);
 
-        return redirect()->intended('/home');
+        // Not redirect()->intended(): 'url.intended' is a single session key shared
+        // with the borrower portal's guest redirect (PortalAuthenticate), so a stray
+        // /portal/* URL stashed there would bounce a verified admin back out to
+        // /portal/login instead of the dashboard.
+        return redirect('/home');
     }
 
     public function resetStaffTotp(int $staffUserId, Request $request)
