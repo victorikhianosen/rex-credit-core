@@ -4,7 +4,7 @@
 
 @section('body')
     <p>Hi {{ $name }},</p>
-    <p>We wanted to inform you that your password for {{ env('APP_NAME') }} has been reset by an {{ $comany }} admin.
+    <p>We wanted to inform you that your password for {{ env('APP_NAME') }} has been reset by an {{ $company }} admin.
         Here is your new password.</p>
     <p><strong>Password</strong> : {{ $password }}</p>
     <a class="btn" href="{{ env('APP_URL') }}/login?t=staff&token={{ $token }}">Login to your Account</a>

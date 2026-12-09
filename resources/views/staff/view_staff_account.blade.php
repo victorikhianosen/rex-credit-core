@@ -47,6 +47,12 @@
                         <div class="alert alert-success alert-dismissible">
                             <button type="button" class="close" data-dismiss="alert">&times;</button>
                             {{ $parts[0] }}
+                            @if(session('new_password'))
+                                <div class="margin-top-5">
+                                    New password: <code style="font-size:1.1em;user-select:all;">{{ session('new_password') }}</code>
+                                    (copy it now — it will not be shown again)
+                                </div>
+                            @endif
                             @if(isset($parts[1]))
                                 <ul class="margin-top-5">
                                     @foreach(explode('; ', $parts[1]) as $line)

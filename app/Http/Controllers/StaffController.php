@@ -375,9 +375,13 @@ class StaffController extends Controller
         $token = randomToken(10);
         $user->verification_token = $token;
         $user->save();
-        $this->resetStaffPassword($staff, $token, $password, "new");
+        $this->resetStaffPassword($staff, $token, $password, "reset");
 
-        return back()->with("success", "Password reset sent to Staff's email");
+        // Email delivery depends on a queue worker that isn't reliably running in
+        // every environment, so show the password here too — the admin doing the
+        // reset can hand it to the staff member even if the email never arrives.
+        return back()->with("success", "Password reset. New password: " . $password)
+            ->with("new_password", $password);
     }
 
     public function delete_staff($id)
