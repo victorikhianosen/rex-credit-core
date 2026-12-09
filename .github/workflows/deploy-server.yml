@@ -33,7 +33,12 @@ jobs:
             exit 1
           fi
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          # Accept the key either as the normal multi-line file or as one base64 line.
+          if printf '%s' "$DEPLOY_SSH_KEY" | grep -q "BEGIN OPENSSH PRIVATE KEY"; then
+            printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          else
+            printf '%s' "$DEPLOY_SSH_KEY" | tr -d ' \r\n' | base64 -d > ~/.ssh/deploy_key
+          fi
           chmod 600 ~/.ssh/deploy_key
           # Server host key, pinned so the runner can't be pointed at an impostor.
           echo "77.216.164.109 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINpyzkCNVUHO3r8LoSq9xcelQYgmElTpSMFqyV/pfg12" > ~/.ssh/known_hosts
