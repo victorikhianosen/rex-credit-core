@@ -27,9 +27,15 @@ class TwoFactorController extends Controller
 
         $user = auth()->user();
 
-        // Generate a fresh secret and store it temporarily in the session
-        $secret = $this->google2fa->generateSecretKey();
-        session(['totp_pending_secret' => $secret]);
+        // Reuse a secret already pending in this session instead of generating a
+        // new one on every page load — otherwise a reload/back-forward between
+        // scanning the QR code and confirming it silently invalidates the QR the
+        // user already scanned, making every correctly-entered code "invalid".
+        $secret = session('totp_pending_secret');
+        if (!$secret) {
+            $secret = $this->google2fa->generateSecretKey();
+            session(['totp_pending_secret' => $secret]);
+        }
 
         $qrCodeUrl = $this->google2fa->getQRCodeUrl(
             config('app.name'),
