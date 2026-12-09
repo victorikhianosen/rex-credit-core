@@ -1,0 +1,90 @@
+{
+    "individual_checklist": {
+        "tier_1": [
+            {"field": "first_name", "type": "string", "required": true, "label": "Enter First Name"},
+            {"field": "last_name", "type": "string", "required": true, "label": "Enter Last Name"},
+            {"field": "phone", "type": "string", "required": true, "label": "Enter Phone Number"},
+            {"field": "email", "type": "string", "required": true, "label": "Enter Email Address"},
+            {"field": "bvn", "type": "string", "required": true, "label": "Enter BVN"},
+            {"field": "photo", "type": "file", "required": true, "label": "Upload Photo"}
+        ],
+        "tier_2": [
+            {"field": "dob", "type": "date", "required": true, "label": "Enter Date of Birth"},
+            {"field": "gender", "type": "string", "required": true, "label": "Enter Gender"},
+            {"field": "address", "type": "string", "required": true, "label": "Enter Address"},
+            {"field": "city", "type": "string", "required": true, "label": "Enter City"},
+            {"field": "state", "type": "string", "required": true, "label": "Enter State"},
+            {"field": "id_type", "type": "string", "required": true, "label": "Enter ID Type"},
+            {"field": "id_value", "type": "string", "required": true, "label": "Enter ID Value"},
+            {"field": "next_of_kin", "type": "string", "required": true, "label": "Enter Next of Kin"}
+        ],
+        "tier_3": [
+            {"field": "utility_bill", "type": "file", "required": true, "label": "Upload Utility Bill"},
+            {"field": "proof_of_income", "type": "file", "required": false, "label": "Upload Proof of Income"},
+            {"field": "employment_letter", "type": "file", "required": false, "label": "Upload Employment Letter"}
+        ]
+    },
+    "business_checklist": {
+        "general_requirements": [
+            {"field": "business_name", "type": "string", "required": true, "label": "Enter Business Name"},
+            {"field": "nature_of_business", "type": "string", "required": true, "label": "Enter Nature of Business"},
+            {"field": "industry", "type": "string", "required": true, "label": "Enter Industry"},
+            {"field": "business_address", "type": "string", "required": true, "label": "Enter Business Address"},
+            {"field": "website", "type": "string", "required": false, "label": "Enter Website"},
+            {"field": "tax_id", "type": "string", "required": false, "label": "Enter Tax ID"},
+            {"field": "years_in_business", "type": "string", "required": true, "label": "Enter Years in Business"},
+            {"field": "business_phone", "type": "string", "required": true, "label": "Enter Business Phone"},
+            {"field": "city", "type": "string", "required": true, "label": "Enter City"},
+            {"field": "state", "type": "string", "required": true, "label": "Enter State"},
+            {"field": "lga", "type": "string", "required": true, "label": "Enter LGA"},
+            {"field": "years_at_office_location", "type": "string", "required": false, "label": "Enter Years at Office Location"}
+        ],
+        "Cooperative": [
+            {"field": "cac_regno", "type": "string", "required": true, "label": "Enter CAC Registration Number"},
+            {"field": "date_of_incorporation", "type": "date", "required": true, "label": "Enter Date of Incorporation"},
+            {"field": "cac_certificate", "type": "file", "required": true, "label": "Upload CAC Certificate"},
+            {"field": "utility_bill", "type": "file", "required": false, "label": "Upload Utility Bill"},
+            {"field": "board_resolution", "type": "file", "required": true, "label": "Upload Board Resolution"}
+        ],
+        "Business Name": [
+            {"field": "cac_regno", "type": "string", "required": true, "label": "Enter CAC Registration Number"},
+            {"field": "date_of_incorporation", "type": "date", "required": true, "label": "Enter Date of Incorporation"},
+            {"field": "cac_certificate", "type": "file", "required": true, "label": "Upload CAC Certificate"},
+            {"field": "tax_id", "type": "string", "required": false, "label": "Enter Tax ID"},
+            {"field": "business_name_application", "type": "file", "required": true, "label": "Upload Business Name Application"},
+            {"field": "utility_bill", "type": "file", "required": false, "label": "Upload Utility Bill"}
+        ],
+        "Not Registered": [
+            {"field": "utility_bill", "type": "file", "required": true, "label": "Upload Utility Bill"},
+            {"field": "valid_id", "type": "file", "required": true, "label": "Upload Valid ID"}
+        ],
+        "Limited Liability": {
+            "fields": [
+                {"field": "cac_regno", "type": "string", "required": true, "label": "Enter CAC Registration Number"},
+                {"field": "date_of_incorporation", "type": "date", "required": true, "label": "Enter Date of Incorporation"},
+                {"field": "tax_id", "type": "string", "required": false, "label": "Enter Tax ID"}
+            ],
+            "directors": [
+                {"field": "bvn", "type": "string", "required": true, "label": "Enter BVN"},
+                {"field": "dob", "type": "date", "required": true, "label": "Enter Date of Birth"},
+                {"field": "phone", "type": "string", "required": true, "label": "Enter Phone Number"},
+                {"field": "gender", "type": "string", "required": true, "label": "Enter Gender"},
+                {"field": "address", "type": "string", "required": true, "label": "Enter Address"},
+                {"field": "last_name", "type": "string", "required": true, "label": "Enter Last Name"},
+                {"field": "first_name", "type": "string", "required": true, "label": "Enter First Name"},
+                {"field": "nationality", "type": "string", "required": false, "label": "Enter Nationality"},
+                {"field": "email", "type": "string", "required": true, "label": "Enter Email Address"},
+                {"field": "shares_held", "type": "string", "required": true, "label": "Enter Shares Held"},
+                {"field": "valid_id_type", "type": "string", "required": true, "label": "Enter Valid ID Type"},
+                {"field": "valid_id_file", "type": "file", "required": true, "label": "Upload Valid ID"}
+            ],
+            "documents": [
+                {"field": "cac_certificate", "type": "file", "required": true, "label": "CAC Certificate"},
+                {"field": "form_c02", "type": "file", "required": true, "label": "Form CO2 or Status Report"},
+                {"field": "form_c07", "type": "file", "required": true, "label": "Form CO7 or Memart"},
+                {"field": "utility_bill", "type": "file", "required": false, "label": "Utility Bill"},
+                {"field": "board_resolution", "type": "file", "required": true, "label": "Board Resolution"}
+            ]
+        }
+    }
+}

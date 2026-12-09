@@ -1,0 +1,344 @@
+Type,Name,GL Code,Debit,Credit,Explanation,
+,Cash Balances,,,,,
+Asset,CASH IN VAULT,10080003,"1,350,000.00",0.00,"1. Go to bank and get cash to put in the cash
+Debit the vault and Credit the bank
+2. Money is either going to the bank or going to teller: 
+Credit the vault and debit the bank
+3. Giving money to teller, this is money leaving the vault
+Debit Teller Till and Credit the Vault.
+4. Teller might return money to the vault.
+Credit the Teller and Debit the vault.
+
+",
+Asset,TELLER 3,10080006,"25,350.00",0.00,"
+
+3. Giving money to teller, this is money leaving the vault
+Debit Teller Till and Credit the Vault.
+4. Teller might return money to the vault.
+Credit the Teller and Debit the vault.
+5. Customers walks into the bank for Deposit: 
+Debit the Teller Till and Credit the Customer
+if the customer is withdrawing: Credit the Teller Till and Debit the Customer
+6. Expense: Credit the teller till and Debit the corresponding GL",
+Asset,ACCESS BANK PLC,10430006,"1,965,818.91",0.00,"1. Fund transfer between accounts to account:  
+As the money in your bank increases - debit the corresponding bank GL.
+For any inflow of money into the bank - debit the bank GL and credit the corresponding account/GL
+2. When money is leaving the bank - Credit the bank GL, and debit the corresponding account / GL
+3. when money moves from bank to bank - Credit the one giving, Debit the receiving the money. Debit increases the value in there and vice versa.
+","1. NIP Inward transfer
+2. App Transactions
+3. Interswitch Settlements"
+Asset,ACCESS BANK PLC 2,10430009,"141,727,503.92",0.00,,
+Asset,FCMB SLS,10430011,"7,527,749.30",0.00,,
+Asset,FIDELITY - MERCHANTS - GA,10430020,"59,638,058.23",0.00,,
+Asset,FIDELITY BANK PLC,10430002,"43,545,062.56",0.00,,
+Asset,FIDELITY BANK PLC 2,10430017,"9,088,362.59",0.00,,
+Asset,FIRST BANK,10430007,"9,996.00",0.00,,
+Asset,GT BANK - MERCHANTS,10430016,"673,078.22",0.00,,
+Asset,OTHER BANKS WITOUT CURRENT AC,10430010,0.01,0.00,,
+Asset,PROVIDUS BANK,10430014,"94,933,601.09",0.00,,
+Asset,PROVIDUS BANK - CARD SETTLEMENT,10430018,"100,000.00",0.00,,
+Asset,SLS GT BANK PLC,10430004,"7,955,306.03",0.00,,
+Asset,SUNTRUST BANK,10430012,"7,945.54",0.00,,
+Asset,SUNTRUST BANK - SAVYT,10430008,"37,750.84",0.00,,
+Asset,SUNTRUST SLSMFB AGENTS,10430013,"100,694.42",0.00,,
+Asset,WEMA BANK,10430015,"327,588,871.23",0.00,,
+Asset,WEMA BANK - (Merchants),10430019,"42,389,425.99",0.00,,
+Asset,WEMA BANK 3,10430021,0.00,"20,703,590.20","717,960,984.66",
+,,,,,,
+,Investments(Long & Short Term),,,,,
+Asset,TREASURY BILL INVESTMENT,10290002,"9,995,345.14",0.00,"1. When buying TBill, money leaves your bank:
+Debit the TBill GL, and Credit the Bank GL 
+2. When TBill matures, money comes bank
+Credit the TBill GL, and Debit the Bank GL with the principal 
+3. Interest accrual on a daily basis:
+Debit Interest Receivable and credit interest income 
+4. When money matures, 
+Credit interest receivable and debit the bank GL with the interest amount
+
+Buy Tbill worth 1m for 12 months, interest 5% per, 
+",
+Asset,Treasury Bill Investment 5,10290007,"49,998,943.55",0.00,,
+Asset,Treasury Bill Investment 6,10290008,"9,999,689.15",0.00,,
+Asset,Treasury Bill Investment 7,10290009,"4,999,450.93",0.00,,
+Asset,Treasury Bill Investment A/c,10290005,"9,999,689.15",0.00,,
+Asset,Treasury Bill Investment Account,10290006,"10,000,530.02",0.00,,
+Asset,TREASURY BILL INVESTMENT3,10290004,"9,999,689.15",0.00,"104,993,337.09",
+,,,,,,
+,Due From,,,,,
+Asset,PLACEMENT WITH OTHER BANK WITHOUT CURRENT ACC,10110006,"281,416,313.89",0.00,"1. Placement is the Bank doing Fixed deposit with other banks.
+At the point of placing the money, 
+Debit Placement, Credit the bank GL
+
+2. When Placement matures, money comes bank
+Credit the Placement GL, and Debit the Bank GL with the principal 
+3. Interest accrual on a daily basis:
+Debit Interest Receivable and credit interest income 
+4. When money matures, 
+Credit interest receivable and debit the bank GL with the interest amount",
+,,,,,,
+,Loans and Advances,,,,,
+Asset,Principal OVERDUE - SLS DIRECT CASH LOAN,10460004,"32,762.58",0.00,,
+Asset,Principal OVERDUE - SLS SALARY ADVANCE LOAN,10460003,0.07,0.00,,
+Asset,Principal OVERDUE - SLS STRESS FREE LOAN,10460002,"144,778,994.57",0.00,,
+Asset,Principal OVERDUE - XPRESS LOANS,10460001,"21,070,172.99",0.00,,
+Asset,Principal OVERDUE - SLS SME LOAN,10470001,"13,730,370.21",0.00,,
+Asset,OD - SAVINGS,10420001,0.01,0.00,,
+Asset,OD - SLS CORPORATE CURRENT,10420012,"469,108.54",0.00,,
+Asset,OD - SLS SAVE,10420004,"86,667.11",0.00,,
+Asset,OD - SLS SAVINGS,10420011,"538,973.90",0.00,,
+Asset,OD - SLS STAFF CURRENT,10420009,"88,478.39",0.00,,
+Asset,OD - SLS STRESS FREE SAVINGS,10420002,"4,229,502.35",0.00,,
+Asset,SLS DIRECT CASH LOAN,19999405,0.00,0.00,"1. At Disbursement, Debit the customer loan account, Credit Customer savings account
+2. At Disbrsement, Debit the customer savings account, Credit the Corresponding Fees GL with the fees amount
+
+3. On Daily Basis, Interest accrual: Debit interest receivables and Credit interest income
+
+4. On repayment day: Customer will pay interest, principal. -
+When Customer has full money to pay
+a. to repay principal: Debit the customer savings account, Credit the Loan Account 
+b. to repay interest: Credit the interest receivable and Debit the customer savings account 
+
+When Customer has no money to pay
+a. to repay principal: Credit the Loan account, Debit the Principal Overdue
+c. to repay interest: Debit interest income, and Credit the interest in suspense
+d. to repay interest: Credit interest receivable and Debit interest overdue
+
+When Customer has part money to pay: Take the moeny and settle the interest first before principal. Whatever is left is what you treat as customer.
+a. Take whatever amount is there, and repay interest first: Credit the interest receivable and Debit the customer savings account 
+a. whatever amount is owed: treat as customer has no money flow.
+
+When customer has money to now repay later 
+1. To repay Principal : Credit the principal overdue, debit the customer savings account
+2. To repay interest: The portion suspended: Credit interest income, Debit interest in suspense
+3. To repay interest: Credit interest overdue, and debit the customer savings account. 
+
+For Loan Liquidation : Treat it as if customer has money and post all the principal as lump sum and interest amount will the ineterest accrual till that date.
+
+For Maturity: Normal repayment like other repayments, but closes the loan because its fully paid.
+
+
+",
+Asset,SLS SALARY ADVANCE LOAN,19999403,0.00,0.00,,
+Asset,SLS STRESS FREE LOAN,19999401,"1,449,530,731.86",0.00,,
+Asset,SLS XPRESS LOANS,19999400,"15,837,033.40",0.00,,
+Asset,SLS SME LOAN,19999404,"24,593,498.72",0.00,,
+Asset,SLS STAFF LOAN,19999402,0.00,0.00,"1,674,986,294.68",
+,,,,,,
+,Fixed Assets,,,,,
+Asset,SLS FURNITURE AND FITTINGS,10250002,"10,041,030.00",0.00,1,
+Asset,SLS MOTOR VEHICLE,10260002,"13,913,000.00",0.00,,
+Asset,SLS COMPUTER EQUIPMENT,10270002,"8,950,296.16",0.00,,
+Asset,SLS OFFICE EQUIPMENT,10270003,"4,238,500.00",0.00,,
+Asset,ACCU. DEPRE. - COMPUTER EQUIPMENT,10280006,0.00,"4,223,307.03",,
+Asset,ACCU. DEPRE. - FURNITURES AND FITTINGS,10280002,0.00,"6,816,868.94",,
+Asset,ACCU. DEPRE. - MOTOR VEHICLE,10280003,0.00,"7,343,894.74",,
+Asset,ACCU. DEPRE. - OFFICE EQUIPMENT,10280005,0.00,"1,718,413.78","17,040,341.67",
+,,,,,,
+,Accumulated Depreciation,,,,0.00,
+,,,,,,
+,Other Assets,,,,,
+Asset,Account Receivable from IPPIS Office,10120018,"62,011,504.74",0.00,,
+Asset,Account Receivable From Police,10120030,"765,475.07",0.00,,
+Asset,DMA UNDER SETTLEMNT ACCOUNT,10120035,"264,283.14",0.00,,
+Asset,fees outstanding - SLS STRESS FREE LOAN,10120014,"7,496.58",0.00,,
+Asset,Insurance Claim Receivable,10120031,"107,500.00",0.00,,
+Asset,Interest Overdue - SLS CORPORATE CURRENT,10120021,"142,951.53",0.00,,
+Asset,Interest Overdue - SLS SALARY ADVANCE LOAN,10120023,0.07,0.00,,
+Asset,Interest Overdue - SLS SME LOAN,10120024,"810,177.64",0.00,,
+Asset,Interest Overdue - SLS STRESS FREE LOAN,10120011,"48,450,764.07",0.00,,
+Asset,Interest Overdue - XPRESS LOANS,10120010,"3,599,899.81",0.00,,
+Asset,Sms Unpaid,10120017,712.82,0.00,,
+Asset,WITHOLDING TAX RECEIVABLE,10120034,"35,616.44",0.00,,
+Asset,Fixed Income interest receivable a/c,10130013,"9,794,928.96",0.00,,
+Asset,Interest Receivable - SLS SALARY ADVANCE LOAN,10130017,0.01,0.00,,
+Asset,Interest Receivable - SLS SME LOAN,10130018,"15,241,216.11",0.00,,
+Asset,Interest Receivable - SLS STAFF CURRENT,10130009,"6,047.89",0.00,,
+Asset,Interest Receivable - SLS STRESS FREE LOAN,10130011,"67,385,291.43",0.00,,
+Asset,Interest Receivable - XPRESS  LOANS,10130010,"554,151.01",0.00,,
+Asset,Treasury Bill Interest Income Receivable A/c,10130019,"13,418,191.88",0.00,,
+Asset,Other Receivables,10160001,"307,385.43",0.00,,
+Asset,SLS RENT PREPAID,10160002,"11,250,000.06",0.00,,
+Asset,PREPAID SERVICE CHARGE/OFFICE PREM. MAINT/DIESEL.,10170003,"2,000,000.00",0.00,,
+Asset,STOCK OF ATM CARDS,10170001,"3,010,000.00",0.00,,
+Asset,PRE-PAID EXPENSES OTHERS,10180001,"5,445,333.37",0.00,,
+Asset,Prepaid Insurance premium,10180004,"1,597,414.50",0.00,,
+Asset,SMS prepayment,10180003,"38,915.45",0.00,,
+Asset,INTANGIBLE ASSETS- SOFTWARE(MIFOS),10200002,"22,912,805.78",0.00,,
+Asset,SLS SOFTWARE,10200003,"19,885,000.00",0.00,,
+Asset,CASH ADVANCE,10210001,"5,265,000.00",0.00,,
+Asset,Receivable from Savyt,10210002,"47,145.16",0.00,"294,355,208.92",
+,,,,,,
+Total,Total Asset,,"3,131,558,555.58","40,806,074.69","3,090,752,480.89",
+,,,,,,
+,Interest Expense,,,,,
+Expense,Interest Expense - FIXED DEPOSIT,50010010,"201,294,436.06",0.00,,
+Expense,Interest Expense - SLS SAVE,50010004,"85,424.12",0.00,,
+Expense,Interest Expense - SLS SAVINGS,50010014,"1,969,213.60",0.00,,
+Expense,Interest Expense- Bank LoanTaking,50010016,"75,624,987.90",0.00,"278,974,061.68",
+,,,,,,
+,Staff Costs,,,,,
+Expense,OTHER STAFF EXPENSES,50060002,"18,313,731.05",0.00,,
+Expense,SLS OTHER STAFF COST,50060005,"61,233,595.09",0.00,,
+Expense,SLS STAFF SALARIES/WAGES,50060004,"106,305,107.84",0.00,,
+Expense,STAFF LEAVE ALLOWANCES,50060003,"4,669,200.00",0.00,"190,521,633.98",
+,,,,,,
+,Directors Expense,,,,,
+Expense,DIRECTORS OTHER EXPENSES,50070003,"750,000.00",0.00,,
+Expense,DIRECTORS SITTINGS ALLLOWANCE,50070001,"200,000.00",0.00,"950,000.00",
+,,,,,,
+,Operating Expense & Overhead,,,,,
+Expense,SLS CONSULTANCY FEE EXPENSE,50020001,"2,424,500.00",0.00,,
+Expense,SLS LEGAL EXPENSE,50020002,"1,402,000.01",0.00,,
+Expense,Depreciation Expense,50080001,"4,702,374.34",0.00,,
+Expense,Provision Expense,50090001,"69,239,778.95",0.00,,
+Expense,ADVERT / PUBLICITY EXPENSES,50050015,"5,000.00",0.00,,
+Expense,AWS SERVICE CHARGE,50050041,"7,334,900.56",0.00,,
+Expense,BANK CHARGES,50050008,"2,671,195.44",0.00,,
+Expense,CAC FILING AND SEARCH EXPENSES,50050028,"167,045.00",0.00,,
+Expense,DIESEL/OFFICE PREMISES MAINTENANCE EXP.,50050025,"2,110,000.00",0.00,,
+Expense,Email Expense,50050003,"94,200.00",0.00,,
+Expense,END OF YEAR GIFT EXPENSES,50050045,"4,972,000.00",0.00,,
+Expense,ENTERTAINMENT EXPENSES,50050016,"135,000.00",0.00,,
+Expense,FUEL VEHICLE EXPENSES,50050012,"165,000.00",0.00,,
+Expense,INSURANCE EXPENSES,50050024,"675,000.00",0.00,,
+Expense,LEGAL FEES EXPENSES,50050009,107.50,0.00,,
+Expense,LOAN RECOVERING EXPENSE,50050048,"26,265,728.12",0.00,,
+Expense,OFFICE EQUIPMENT MAINTENANCE,50050010,"15,000.00",0.00,,
+Expense,OFFICE RENT EXPENSE,50050046,"1,172,000.00",0.00,,
+Expense,PAYSTACK CHARGES,50050035,"26,052.99",0.00,,
+Expense,POSTAGE EXPENSES,50050013,"72,250.00",0.00,,
+Expense,PROFESSIONAL FEES EXP.,50050040,"1,800,000.00",0.00,,
+Expense,SALES COMMISSION,50050047,"17,022,046.68",0.00,,
+Expense,SECURITY EXPENSES,50050049,"783,675.00",0.00,,
+Expense,SLS CLEANING EXPENSE,50050062,"2,091,550.00",0.00,,
+Expense,SLS COMPUTER CONSUMMABLES AND MAINT.,50050055,"1,791,362.50",0.00,,
+Expense,SLS ELECTRICITY,50050060,"2,404,500.00",0.00,,
+Expense,SLS ENTERTAINMENT EXPENSE,50050052,"679,920.00",0.00,,
+Expense,SLS FURNITURE AND FITTINGS REPAIR AND MAINTENANCE,50050058,"1,996,800.00",0.00,,
+Expense,SLS INTERNET/GMAIL/DSTV SUBSCRIPTION,50050051,"7,266,576.65",0.00,,
+Expense,SLS MOTOR VEHICLE FUEL EXPENSE,50050050,"5,183,350.00",0.00,,
+Expense,SLS MOTOR VEHICLE REPAIRS AND MAINTENANCE,50050057,"3,352,211.25",0.00,,
+Expense,SLS OFFICE EQUIPMENT REPAIR AND MAINTENANCE,50050059,"674,927.50",0.00,,
+Expense,SLS OFFICE EXPENSE,50050061,"795,150.00",0.00,,
+Expense,SLS PRINTING AND STATIONARIES EXPENSE,50050053,"3,663,700.00",0.00,,
+Expense,SLS RENT EXPENSE,50050065,"11,416,666.62",0.00,,
+Expense,SLS STATUTORY SUBSCRIPTION EXPENSE,50050064,"1,603,618.75",0.00,,
+Expense,SLS TRANSPORTATION EXPENSE,50050056,"4,367,000.00",0.00,,
+Expense,SLS TRAVELLING EXPENSE,50050063,"15,287,985.25",0.00,,
+Expense,SMS Expense,50050001,"102,832.00",0.00,,
+Expense,Subscription Expense,50050002,"8,706,886.31",0.00,,
+Expense,TELEPHONE EXPENSES,50050032,"415,000.00",0.00,,
+Expense,TRAINING AND DEVELOPMENT EXP.,50050020,"1,520,285.00",0.00,"216,575,176.42",
+,,,,,,
+,Depreciation Expense,,,,0.00,
+,,,,,,
+,Loan Loss Expense,,,,0.00,
+,,,,,,
+,Other Expenses,,,,,
+Expense,BVN VALIDATION EXPENSE,50000001,"262,252.72",0.00,"262,252.72",
+,,,,,,
+Total,Total Expense,,"687,283,124.80",0.00,"687,283,124.80",
+,,,,,,
+,Deposit & Other Accounts,,,,,
+Liability,FIXED DEPOSIT,29999300,0.00,"1,029,705,046.68",,
+Liability,SAVINGS,29999100,0.00,"27,451.82",,
+Liability,SLS - STRESS FREE SAVINGS,29999101,0.00,"84,603,068.92",,
+Liability,SLS KIDDIES,29999104,0.00,0.00,,
+Liability,SLS SAVE,29999103,0.00,"3,590,499.79",,
+Liability,SLS SAVINGS,29999105,0.00,"211,608,308.75",,
+Liability,CURRENT - CORPORATE,29999201,0.00,"5,861.26",,
+Liability,CURRENT - INDIVIDUAL,29999200,0.00,"7,967.09",,
+Liability,SLS CORPORATE CURRENT,29999205,0.00,"424,628,643.00",,
+Liability,SLS CURRENT,29999202,0.00,"61,066.55",,
+Liability,SLS GOLD,29999203,0.00,"29,810.00",,
+Liability,SLS STAFF CURRENT,29999204,0.00,"5,986,427.20",,
+Liability,SLS SAVYT,29999106,0.00,"472,021.14",,"1,760,726,172.18"
+,,,,,,
+,Other Liabilities,,,,,
+Liability,Accounts Payable to IPPIS,20020005,0.00,"635,578.27",,
+Liability,LEAVE ALLOWANCE PAYABLE,20020003,0.00,"95,320.00",,
+Liability,CBN - STAMP DUTY CHARGES,20070008,0.00,150.00,,
+Liability,CREDIT LIFE ASSURANCE,20070014,0.00,"2,422,140.45",,
+Liability,EMTL ACCRUED,20070025,0.00,"248,300.00",,
+Liability,Interest Payable on Bank Loan Takings,20070020,0.00,"3,749,999.40",,
+Liability,ITF Payable,20070012,0.00,3.00,,
+Liability,NHF GL (National Housing Fund),20070010,0.00,"3,628,488.00",,
+Liability,NIP unidentified Deposits,20070021,0.00,"5,181,801.00",,
+Liability,PAYABLES - ACQ LTD,20070007,0.00,0.01,,
+Liability,PROVISION FOR NSITF,20070004,0.00,"491,080.00",,
+Liability,PROVISION FOR PAYEE,20070003,0.00,"1,767,962.04",,
+Liability,SLS EMPLOYEES PENSION PAYABLE,20070017,0.00,"3,757,865.20",,
+Liability,SLS SUNDRY DEPOSIT,20070016,0.00,"382,595.80",,
+Liability,SLS UNCLAIMED ITEM,20070019,0.00,"499,597.89",,
+Liability,WITHOLDING TAX,20070006,0.00,"19,715,935.17",,
+Liability,Fees in suspense - SLS CORPORATE CURRENT,20080016,0.00,"3,399.22",,
+Liability,Fees in suspense - SLS STRESS FREE LOAN,20080011,0.00,"7,496.58",,
+Liability,Sms Suspense,20080013,0.00,712.82,,
+Liability,Interest Payable - FIXED DEPOSIT,20090010,0.00,"37,060,593.67",,
+Liability,Interest payable - SLS SAVE,20090004,0.00,"8,540.07",,
+Liability,Interest Payable - SLS SAVINGS,20090012,0.00,"236,239.33",,
+Liability,Interest Payable- Bank Loan Taking,20090014,0.00,"16,953,183.62",,
+Liability,PROVISION FOR DIMUNITION (INVESTMENT),20120001,0.00,"295,395.00",,
+Liability,SLS - ECL IMPAIRMENT,20120002,0.00,"12,071,898.57",,
+Liability,Interest in suspense - SLS CORPORATE CURRENT,20140016,0.00,"142,951.53",,
+Liability,Interest in suspense - SLS SALARY ADVANCE LOAN,20140017,0.00,0.07,,
+Liability,Interest in suspense - SLS SME LOAN,20140018,0.00,"810,177.64",,
+Liability,Interest in suspense - SLS STRESS FREE LOAN,20140011,0.00,"48,450,764.07",,
+Liability,Interest in suspense - XPRESS LOANS,20140010,0.00,"3,599,899.81",,
+Liability,PROVISION FOR TAXATION,20150001,0.00,"11,889,193.54",,
+Liability,DMA FEES IN SUSPENSE,20180005,0.00,"67,487.45",,
+Liability,DMA OVERSETTLEMENT SUSPENSE ACCOUNT,20180004,0.00,"874,259.43",,
+Liability,SPECIFIC LOAN PROVISION,20220001,0.00,"194,639,677.09",,
+Liability,TAKING FROM BANKS - OD,20310001,0.00,"400,000,000.00",,"769,688,685.71"
+,,,,,,
+,Loan Loss Provision,,,,,
+Liability,GENERAL LOAN PROVISION,20230001,0.00,"14,824,218.81",,"14,824,218.81"
+,,,,,,
+,Long Term Liabilities,,,,,0.00
+,,,,,,
+Total,Total Liability,,0.00,"2,545,239,076.69",,"2,545,239,076.69"
+,,,,,,
+,Capital & Reserves,,,,,
+Capital,ORDINARY SHARES,30030001,0.00,"259,669,800.00",,
+Capital,STATUTORY RESERVE,30050001,0.00,"46,646,119.45",,
+Capital,GENERAL RESERVE,30070001,0.00,"10,461,145.35",,"316,777,064.80"
+,,,,,,
+Total,Total Capital,,0.00,"316,777,064.80",,"316,777,064.80"
+,,,,,,
+,Interest Income,,,,,
+Income,Interest income - SLS CORPORATE CURRENT,40010017,0.00,"270,894.20",,
+Income,Interest income - SLS GOLD,40010008,0.00,"20,681.31",,
+Income,Interest income - SLS SME LOAN,40010019,0.00,"35,305,530.46",,
+Income,Interest income - SLS STRESS FREE LOAN,40010011,0.00,"730,383,415.89",,
+Income,Interest income - SLS STRESS FREE SAVINGS,40010002,0.00,"195,999.63",,
+Income,Interest income - XPRESS LOANS,40010010,0.00,"13,726,635.14",,"779,903,156.63"
+,,,,,,
+,Commission On Turnover Income,,,,,
+Income,COT INCOME - CURRENT - CORPORATE,40050002,0.00,"14,202.89",,
+Income,COT INCOME - SLS CORPORATE CURRENT,40050013,0.00,"27,621.17",,
+Income,PENALTY CHARGE,40050012,0.00,"290,573.63",,"332,397.69"
+,,,,,,
+,Fees Income,,,,,
+Income,COMMITMENT FEE,40060029,0.00,"29,209,285.00",,
+Income,Fee Income - Paystack/Remitta,40060018,0.00,"9,462.25",,
+Income,fee income - SLS STRESS FREE LOAN,40060011,0.00,"132,123.42",,
+Income,LEGAL FEES,40060028,0.00,"10,951,365.00",,
+Income,MANAGEMENT FEES,40060022,0.00,"12,231,065.00",,
+Income,OTHER FEES/CHARGES,40060024,0.00,"2,289,174.70",,
+Income,PROCESSING FEES,40060021,0.00,"11,091,665.00",,
+Income,SLS COMMISSION ON INTER BANK TRANSFER,40060034,0.00,"5,322,105.25",,
+Income,SMS ALERT INCOME,40060023,0.00,200.00,,
+Income,Sms Income,40060013,0.00,"27,735.56",,"71,264,181.18"
+,,,,,,
+,Investment Income,,,,,
+Income,Fixed Income investment income a/c,40030001,0.00,"48,615,517.04",,
+Income,Treasury Bill Investment Income A/c,40030003,0.00,"13,796,554.54",,"62,412,071.58"
+,,,,,,
+,Other Income,,,,,
+Income,RECOVERY FROM BAD LOANS WRITTEN OFF,40020002,0.00,"2,062,056.16",,
+Income,SLS OTHER INCOME,40020001,0.00,"45,601.00",,"2,107,657.16"
+,,,,,,
+Total,Total Income,,0.00,"916,019,464.23",,"916,019,464.23"
+,,,,,,
+,,,,,"3,778,035,605.68","3,778,035,605.70"

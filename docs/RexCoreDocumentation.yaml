@@ -1,0 +1,165 @@
+Customer Module - Individual or Business
+    borrowers  
+    business_applications
+    directors
+    kyc_documents
+Loan Module
+    loans
+    loan_applications
+    loan_collaterals
+    loan_fees
+    loan_fees_values
+    loan_form_schemas
+    loan_products
+    repayments
+    loan_files
+    schedules
+Repayment Module
+    loans
+    repayments
+    journals
+    savings
+    savings_transactions
+Savings Module 
+    savings
+    savings_transactions
+    savings_products
+Fixed Deposit
+    fixed_deposits
+    journals
+Target Savings 
+    fixed_deposits
+    journals
+Placement 
+    fixed_deposits
+    journals
+Treasury Bills
+    fixed_deposits
+    journals
+Expenses
+    expenses
+    expense_types
+    journals
+Reporting Module 
+    journals
+Posting Module 
+    journals   
+    chart_of_accounts
+Accounting Module
+    trial_balance
+    profitandloss
+    balance_sheet
+Journal Module 
+    journals
+    chart_of_accounts
+    account_gl_mappings
+    account_types
+    account_type_mains
+Company Module
+    companies
+    branches
+    branch_equity
+    users
+Staff Module 
+    staff
+    users
+Audit Trail Module
+    activity_logs
+    login_activities
+    log_trails
+Authentication Module
+    users
+    borrowers
+Card Module 
+    cards
+    card_mandates
+Events Module 
+    events
+    notifications
+Guarantor Module 
+    guarantors
+    guarantor_files
+Accrual Module 
+    loans
+    journals
+    interest_accruals
+    interest_accruals_details
+Name Inquiry Module 
+    name_enquiries
+    banks
+NFC Card Module 
+    nfc_cards
+
+Payroll Module 
+    payrolls
+    payroll_items
+    staff
+    users
+    roles
+Role Module 
+    roles
+    permissions
+    staff_permissions
+    staff
+Subcription Module 
+    plans
+    subscription_plans
+    companies
+    branches
+Terminals Module 
+    terminals
+    journals
+
+
+Every transaction in the system creates a Journal entry. Journals are created for the following modules:
+- Loan Module
+- Repayment Module
+- Savings Module
+- Fixed Deposit Module
+- Target Savings Module
+- Placement Module
+- Treasury Bills Module
+- Expenses Module   
+- Posting Module
+- Accrual Module  
+
+Journal entries are stored in the "journals" table in the database. Each journal entry contains information about the transaction, including the amount, date, account affected, and a description of the transaction. Journal cannot be posted directly, they are created automatically by the system when a transaction occurs in any of the modules listed above. Multiple journal entries can be created for a single transaction, depending on the nature of the transaction and the accounts affected. When a transaction occurs, the system determines which accounts are affected and creates the necessary journal entries to reflect the changes in the accounts. This ensures that the accounting records are accurate and up-to-date. 
+
+For Loan Module:
+List out all the activities on loan that can creates journals.
+- Loan Disbursement: When a loan is disbursed to a borrower, the system creates journal entries to reflect the increase in the loan receivable account and the decrease in the cash account. The GL to post to are kept in account_gl_mapping. 
+- Loan Repayment: When a borrower makes a repayment on their loan, the system creates journal entries to reflect the decrease in the loan receivable account and the increase in the cash account
+- Loan Write-off: If a loan is written off as uncollectible, the system creates journal entries to reflect the decrease in the loan receivable account and the increase in the bad debt expense account
+- Loan Closure: 
+- Loan Restructuring: If a loan is restructured, the system creates journal entries to reflect any changes in the loan terms, such as interest rate or repayment schedule
+- Loan Interest Accrual: The system creates journal entries to reflect the interest accrued on the loan over a specific period
+- Loan Fees (processing fees, legal, management and committment fees, insurance): When loan fees are charged to the borrower, the system creates journal entries to reflect the increase in the loan receivable account and the increase in the loan fee income account 
+
+
+
+For Savings module:
+Activites that creates journals:
+- Savings Deposit: When a customer makes a deposit into their savings account, the system creates journal entries to reflect the increase in the savings account and the increase in the cash account.
+- Savings Withdrawal: When a customer withdraws funds from their savings account, the system creates journal entries to reflect the decrease in the savings account and the decrease in the cash account.
+- Savings Interest Accrual: The system creates journal entries to reflect the interest accrued on the savings account over a specific period.
+- Savings Account Fees: When fees are charged to the savings account, the system creates journal entries to reflect the decrease in the savings account and the increase in the savings fee income account.
+- Savings Account Closure: When a savings account is closed, the system creates journal entries to reflect the decrease in the savings account and the decrease in the cash account.
+- Savings Account Transfer: When funds are transferred between savings accounts, the system creates journal entries to reflect the decrease in one savings account and the increase in the other savings account.   
+
+For Fixed Deposit module:
+Activities that creates journals:
+- Fixed Deposit Creation: When a customer creates a fixed deposit, the system creates journal entries to reflect the increase in the fixed deposit account and the increase in the cash account.
+- Fixed Deposit Maturity: When a fixed deposit matures, the system creates journal entries to reflect the decrease in the fixed deposit account and the increase in the cash account.
+- Fixed Deposit Interest Accrual: The system creates journal entries to reflect the interest accrued on the fixed deposit over a specific period.
+- Fixed Deposit Early Withdrawal: When a customer withdraws funds from their fixed deposit before maturity, the system creates journal entries to reflect the decrease in the fixed deposit account and the decrease in the cash account, as well as any penalties or fees associated with the early withdrawal.
+- Fixed Deposit Renewal: When a customer renews their fixed deposit, the system creates journal entries to reflect any changes in the fixed deposit terms, such as interest rate or maturity date.            
+
+
+For Batch Posting Module:
+Activities that creates journals:
+- Manual Journal Entry: When a user creates a manual journal entry, the system records the debit and credit amounts for the specified accounts.
+- Recurring Journal Entry: When a user sets up a recurring journal entry, the system automatically records the debit and credit amounts for the specified accounts at the designated intervals.
+- Accruals and Deferrals: When a user records accruals or deferrals, the system creates journal entries to reflect the adjustments to the accounts.
+- Adjusting Entries: When a user makes adjusting entries at the end of an accounting period, the system creates journal entries to reflect the necessary adjustments to the accounts.
+- Reversing Entries: When a user creates reversing entries, the system creates journal entries to reverse the effects of previous entries made in the accounting period.
+- Error Corrections: When a user identifies and corrects errors in previous journal entries, the system creates new journal entries to reflect the corrections.     

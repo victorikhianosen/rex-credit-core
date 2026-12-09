@@ -1,0 +1,41 @@
+
+
+.gt-nav-tab {
+    border-bottom: 1.5px solid #EEEEEE;
+}
+
+
+.gt-nav-tab-active {
+    border-bottom: 1.5px solid #5151FF;
+    color: #4481E4 !important;
+}
+
+.gt-user-profile-card {
+    background: #FFFFFF;
+    box-shadow: 0px 3.73637px 28.9569px rgba(177, 175, 175, 0.05);
+    border-radius: 11.2091px;
+}
+
+.gt-btn-blue {
+    background: #1e74fd !important;
+    padding: 0.7rem 0.5rem !important;
+    border: 1px solid #1e74fd !important;
+    border-radius: 3px;
+    color: #fff !important;
+    /* box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -2px rgb(0 0 0 / 5%) !important; */
+}
+
+.gt-btn-blue-outline {
+    background: #fff !important;
+    padding: 0.7rem 0.5rem !important;
+    border: 1px solid #1e74fd !important;
+    border-radius: 3px;
+    color: #1e74fd !important;
+    /* box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -2px rgb(0 0 0 / 5%) !important; */
+}
+
+
+
+.gt-text-blue{
+    color: #5151FF !important;
+}

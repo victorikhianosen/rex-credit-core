@@ -1,0 +1,4 @@
+tran_date,value_date,channel_type,tran_ref_no,tran_desc,amount,account_no,notes,created_date,payment_rsp_code,beneficiary_account,beneficiary_name,sender_name,sender_account,status,geo_location,cr_dr,card_no
+2026-03-01 10:15:00,2026-03-01,MOBILE,TXN-0001,Wallet funding,5000,MFS-0001,Funding from bank transfer,2026-03-01 10:15:00,000,MFS-0001,John Doe,Jane Smith,0123456789,Success,6.5244,7.3792,C,
+2026-03-02 14:30:00,2026-03-02,POS,TXN-0002,POS purchase,1500,MFS-0001,Card purchase at store,2026-03-02 14:30:00,000,9876543210,Store Merchant,John Doe,MFS-0001,Success,6.5244,7.3792,D,5399XXXXXXXX1234
+2026-03-03 09:00:00,2026-03-03,USSD,TXN-0003,Failed withdrawal attempt,2000,MFS-0001,Insufficient funds at provider,2026-03-03 09:00:00,051,,,John Doe,MFS-0001,Failed,6.5244,7.3792,D,

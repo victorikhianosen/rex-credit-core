@@ -1,0 +1,4 @@
+account_name,account_no,bvn,customer_category,email,mobile_no,status,national_id,customer_tier
+John Doe,MFS-0001,22345678901,individual,john.doe@example.com,08012345678,ACTIVE,12345678901,1
+Acme Traders Ltd,MFS-0002,22345678902,business,accounts@acmetraders.example.com,08023456789,ACTIVE,12345678902,2
+Blessing Stores,MFS-0003,22345678903,merchant,blessing.stores@example.com,08034567890,ACTIVE,12345678903,1

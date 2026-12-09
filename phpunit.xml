@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+            <!-- builds its own tables: runs in phpunit.isolated.xml -->
+            <exclude>tests/Unit/FaqAnswerServiceTest.php</exclude>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+            <!-- these build their own minimal tables (some drop every table):
+                 they run in phpunit.isolated.xml against their own database -->
+            <exclude>tests/Feature/Bot/AccountSummaryActionTest.php</exclude>
+            <exclude>tests/Feature/BatchUploadPostingPreviewTest.php</exclude>
+            <exclude>tests/Feature/CollectionScheduleMergeTest.php</exclude>
+            <exclude>tests/Feature/EndOfDayTransactionsReportTest.php</exclude>
+            <exclude>tests/Feature/Pos/ReservedTransferAccountPoolTest.php</exclude>
+            <exclude>tests/Feature/PostSavingsInterestJobTest.php</exclude>
+            <exclude>tests/Feature/SavingsLedgerSecondLegBalanceTest.php</exclude>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <!-- Throwaway keys used ONLY by the test suite. They are not, and must
+             never be, the values used in any real environment. The suite is
+             self-contained: no committed .env.testing is required to run it. -->
+        <env name="APP_KEY" value="base64:E0fKpib5Q2N3xRXREL4W93e6Df6s9NA8wkGXi5+nWMQ="/>
+        <env name="JWT_SECRET" value="T8g83QhD1GsVc8MngrN0cnVyvVdz2pKwh+TgiSd1CfQpxhoKY+60+uvAaei8EgBE"/>
+        <env name="JWT_ALGO" value="HS256"/>
+        <env name="COMPANY_ID" value="1"/>
+        <env name="BILLS_PROVIDER" value="buypower"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_DRIVER" value="array"/>
+        <env name="DB_CONNECTION" value="mysql"/>
+        <env name="DB_HOST" value="127.0.0.1"/>
+        <env name="DB_PORT" value="8889"/>
+        <!-- Disposable test database. RefreshesTestDatabase drops every table in it
+             and rebuilds it from database/schema/mysql-schema.sql once per run.
+             tests/CreatesApplication.php refuses to run unless the name ends in
+             "_test" and differs from the DB_DATABASE in .env. -->
+        <env name="DB_DATABASE" value="rexcore_test"/>
+        <env name="DB_USERNAME" value="root"/>
+        <env name="DB_PASSWORD" value="root"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+    </php>
+</phpunit>

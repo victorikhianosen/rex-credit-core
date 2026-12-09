@@ -1,0 +1,68 @@
+body {
+    background-color: #F7F9FC;
+}
+body .container {
+    background: #F1F5FF;
+}
+
+.card {
+    border-radius: 10px;
+    border: none;
+}
+
+.otp-card {
+    width: 350px;
+    border-radius: 10px;
+    border: none;
+}
+
+.alert {
+    display: flex;
+    align-items: center;
+    border-radius: 0px;
+    font-size: 14px;
+    text-align: center;
+    justify-content: center;
+}
+
+
+/* Custom styles for the complete setup page */
+.card {
+    border-radius: 10px;
+    border: none;
+}
+
+.form-control, .form-select {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.text-muted {
+    color: #6c757d !important;
+}
+
+hr {
+    opacity: 0.1;
+}
+
+ video, canvas {
+    width: 100%;
+    max-width: 400px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    margin-top: 10px;
+}

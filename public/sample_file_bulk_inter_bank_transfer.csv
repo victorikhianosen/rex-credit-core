@@ -1,0 +1,5 @@
+Branch Id,From Bank Account,To Bank Account,Transfer Date,Transfer Amount,Description
+11,National Bank ,Cash,22-03-24,1,Test
+938,First Bank,National Bank ,23-03-24,2,Test1
+11,Petty Cash,First Bank,24-03-24,3,Test2
+938,Cash,National Bank ,25-03-24,4,Test3

@@ -1,0 +1,90 @@
+
+name: Deployment
+
+on:
+  push:
+    branches: [ staging, production ]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+env:
+  PORT: 8000
+  BASE_DOMAIN: rexafrica.com
+  APP_NAME: rexcore-rexcredit
+  REGISTRY_HOST_AND_NAMESPACE: ghcr.io/rexafrica
+  ENVIRONMENT: ${{ github.head_ref || github.ref_name }}
+
+jobs:
+  build-and-push:
+    name: Build And Push
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  build:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: [ build-and-push ]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - id: build
+        name: Deployment
+        uses: syllektis/deplotn@dev
+        env:
+          REPO_VARS: ${{ toJSON(vars) }}
+        with:
+          verbose: true
+          docker-deploy: true
+          apache2-setup-ssl: true
+          apache2-configure: true
+          environment-output: true
+          environment-casing: UPPER
+          app-name: ${{ env.APP_NAME }}
+          docker-app-health-check: false
+          apache2-configure-domain: true
+          apache2-add-env-to-domain: true
+          environment: ${{ env.ENVIRONMENT }}
+          environment-vars-read-prefix: ${{ env.ENVIRONMENT }}_
+          docker-app-name: ${{ env.APP_NAME }}_${{ env.ENVIRONMENT }}
+          docker-image-location: ${{ env.REGISTRY_HOST_AND_NAMESPACE }}/${{ env.APP_NAME }}:${{ env.ENVIRONMENT }}
+          app-public-port: |
+            9850|dev
+            9851|staging
+            9852|production
+          docker-app-env-vars: |
+            CONFIGS
+          environment-vars: |
+            CONFIGS
+            SSH_CONNECTION
+          docker-registries: |
+            ${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}@ghcr.io
+          apache2-domains: |
+            rexcorecredit.rexafrica.com|production
+            rexcorecredit.${{ env.ENVIRONMENT }}.${{ env.BASE_DOMAIN }}

@@ -1,0 +1,30 @@
+Code,Name,Type,Group,Cash Flow Type,Bring Forward,Ledger,Action
+1004,STAFF LOAN REPAYMENT,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1006,Police Prepayment (Upfront) GL,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1010,Cash,Cash and Bank,Assets,Investing activities,Yes,View,Locked
+1011,ACCESS BANK - REXCREDIT LIMITED - Main 1401296296,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1012,ACCESS BANK - REXCREDIT LIMITED - REPAYMENT 1401468123,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1013,ACCESS BANK - REXCREDIT LIMITED - DISBURSEMENT 1401468343,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1014,ACCESS BANK - REXCREDIT LIMITED - Investment	1410237521,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1015,ACCESS BANK - REXCREDIT LIMITED - RECOVERY 1592285532,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1016,ACCESS BANK - REXCREDIT LIMITED - EXPENSES	1592350089,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1017,REXCREDIT- Credit Clan,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1018,Rex MFB  -REXCREDIT LIMITED	1100052521,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1019,Wema Bank -REXCREDIT LIMITED-(COLLECTIONS)	0124234640,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1020,Wema Bank -REXCREDIT LIMITED -Main	0123949574,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1021,TITAN TRUST BANK-REXCREDIT LIMITED	0000249242,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1022,Rex MFB-REXCREDIT LIMITED	1100052522,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1023,ACCESS BANK NIGERIA PLC-REXCREDIT LIMITED - Domiciliary	1401468460,Cash and Bank,Assets,Investing activities,Yes,View,View All Bank Accounts
+1024,Prepaid HMO,Current Asset,Assets,Operating activities,Yes,View,EditDelete
+1025,Rent Prepayment,Current Asset,Assets,Operating activities,Yes,View,EditDelete
+1026,SALARY PREPAYMENT(UPFRONT SALARY),Current Asset,Assets,Operating activities,Yes,View,EditDelete
+1027,SOFTWARE SUBSCRIPTION PREPAYMENT,Current Asset,Assets,Operating activities,Yes,View,EditDelete
+1028,Internet Subscription Prepayment,Current Asset,Assets,Operating activities,Yes,View,EditDelete
+1029,Other Prepayments,Current Asset,Assets,Operating activities,Yes,View,EditDelete
+1030,Public sector Prepayment (Upfront) GL,Current Asset,Assets,Non-operating activities,Yes,View,EditDelete
+1031,Intangible Assets,Non-Current Asset,Assets,Non-operating activities,Yes,View,EditDelete
+1032,Website and Application - Cost,Non-Current Asset,Assets,Non-operating activities,Yes,View,EditDelete
+1033,Website and Application - Accum depre,Non-Current Asset,Assets,Non-operating activities,Yes,View,EditDelete
+1110,Lender Investments,Lender Investment,Assets,Investing activities,Yes,View,Locked
+1210,Gross Loans - Principal,Loan,Assets,Operating activities,Yes,View,Locked
+1310,Receivable - Interest on Loans,Receivable,Assets,Non Applicable,Yes,View,Locked

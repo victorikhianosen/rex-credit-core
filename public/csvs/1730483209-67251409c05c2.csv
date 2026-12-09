@@ -1,0 +1,25 @@
+Loan #,Amount,Method,Collection Date,Collection By,Description
+1001,315,Cash,10/6/2017,Jake Copland,Paid in full
+1002,252,Cash,11/7/2017,Jake Copland,
+1003,252,Cheque,10/8/2017,Jake Copland,
+1004,315,Cheque,10/6/2017,Jake Copland,
+1005,252,Cheque,12/12/2017,Jake Copland,
+1006,252,Cash,12/12/2017,Jake Copland,Will pay rest of the amount next month
+1007,353.1,Cash,12/12/2017,Jake Copland,
+1008,252,Cash,12/12/2017,Zion Akeni,
+1009,252,Cash,11/7/2017,Zion Akeni,
+1010,222,Cheque,11/7/2017,Zion Akeni,Paid in half
+1011,315,Cash,11/7/2017,Jake Copland,
+1012,252,Cash,11/7/2017,Jake Copland,
+1013,189,ATM,10/4/2017,Jake Copland,
+1014,315,Cash,10/4/2017,Jake Copland,Paid more than due
+1015,252,Cash,10/5/2017,Zion Akeni,
+1016,252,ATM,10/4/2017,Zion Akeni,
+1001,454,Cheque,11/7/2017,Zion Akeni,
+1002,45,Cash,11/7/2017,Jake Copland,
+1003,87,Cash,11/7/2017,Jake Copland,
+1004,45.09,ATM,10/4/2017,Jake Copland,
+1005,34,Cash,10/4/2017,Zion Akeni,
+1006,252,Cash,10/5/2017,Zion Akeni,
+1007,252,ATM,10/4/2017,Zion Akeni,
+1008,5,Cash,11/7/2017,Jake Copland,

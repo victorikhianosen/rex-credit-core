@@ -1,0 +1,562 @@
+{
+    "mtn": {
+    "status": "ok",
+    "message": "Pricelist retrieved successfully",
+    "data": [
+        {
+            "code": "MTN-110MB-11",
+            "desc": "110MB - 1 Day",
+            "price": 100
+        },
+        {
+            "code": "MTN-200MB-2",
+            "desc": "230MB - 1 Day",
+            "price": 200
+        },
+        {
+            "code": "MTN-500MB-35",
+            "desc": "500MB - 1 Day",
+            "price": 350
+        },
+        {
+            "code": "MTN-600MB-5",
+            "desc": "500MB - 7 Days",
+            "price": 500
+        },
+        {
+            "code": "MTN-1GB-11",
+            "desc": "1GB - 1 Day",
+            "price": 500
+        },
+        {
+            "code": "MTN-XD500-46",
+            "desc": "600MB - 7 Days",
+            "price": 500
+        },
+        {
+            "code": "MTN-1.5GB-21",
+            "desc": "1.5GB - 1 Day",
+            "price": 600
+        },
+        {
+            "code": "MTN-2GB 2-75",
+            "desc": "2GB - 2 Days",
+            "price": 750
+        },
+        {
+            "code": "MTN-2.5GB-D12",
+            "desc": "2.5GB - 1 Day",
+            "price": 750
+        },
+        {
+            "code": "MTN-1GB-26",
+            "desc": "1GB - 7 Days",
+            "price": 800
+        },
+        {
+            "code": "MTN-2.5GB-27",
+            "desc": "2.5GB - 2 Days",
+            "price": 900
+        },
+        {
+            "code": "MTN-3.5GB-1",
+            "desc": "3.5GB - 1 Day",
+            "price": 1000
+        },
+        {
+            "code": "MTN-3GB-72",
+            "desc": "3.2GB - 2 Days",
+            "price": 1000
+        },
+        {
+            "code": "MTN-1.5GB-31",
+            "desc": "1.5GB - 7 Days",
+            "price": 1000
+        },
+        {
+            "code": "MTN-4GB-2",
+            "desc": "4GB - 2 Days",
+            "price": 1200
+        },
+        {
+            "code": "MTN-5.5GB-34",
+            "desc": "5.5GB - 2 Days",
+            "price": 1500
+        },
+        {
+            "code": "MTN-1.5GB-4",
+            "desc": "2GB - 30 Days",
+            "price": 1500
+        },
+        {
+            "code": "MTN-XD1000-47",
+            "desc": "1.8GB - 30 Days",
+            "price": 1500
+        },
+        {
+            "code": "MTN-3.5GB-15",
+            "desc": "3.5GB - 7 Days",
+            "price": 1500
+        },
+        {
+            "code": "MTN-7GB-63",
+            "desc": "7GB - 2 Days",
+            "price": 1800
+        },
+        {
+            "code": "MTN-2GB-20",
+            "desc": "2.7GB - 30 Days",
+            "price": 2000
+        },
+        {
+            "code": "MTN-3GB-5",
+            "desc": "3.5GB - 30 Days",
+            "price": 2500
+        },
+        {
+            "code": "MTN-6GB-29",
+            "desc": "6GB - 7 Days",
+            "price": 2500
+        },
+        {
+            "code": "MTN-XD2000-48",
+            "desc": "5.5GB - 30 Days",
+            "price": 3000
+        },
+        {
+            "code": "MTN-6.75GB-10",
+            "desc": "6.75GB - 30 Days",
+            "price": 3000
+        },
+        {
+            "code": "MTN-4.5GB-6",
+            "desc": "7GB - 30 Days",
+            "price": 3500
+        },
+        {
+            "code": "MTN-7GB-73",
+            "desc": "11GB - 7 Days",
+            "price": 3500
+        },
+        {
+            "code": "MTN-6GB-21",
+            "desc": "10GB - 30 Days",
+            "price": 4500
+        },
+        {
+            "code": "MTN-20GB-71",
+            "desc": "20GB - 7 Days",
+            "price": 5000
+        },
+        {
+            "code": "MTN-14.5GB-11",
+            "desc": "14.5GB - 30 Days",
+            "price": 5000
+        },
+        {
+            "code": "MTN-10GB-22",
+            "desc": "12.5GB - 30 Days",
+            "price": 5500
+        },
+        {
+            "code": "MTN-XD5000-49",
+            "desc": "12.5GB - 30 Days",
+            "price": 5500
+        },
+        {
+            "code": "MTN-12GB-12",
+            "desc": "16.5GB - 30 Days",
+            "price": 6500
+        },
+        {
+            "code": "MTN-20GB-7",
+            "desc": "20GB - 30 Days",
+            "price": 7500
+        },
+        {
+            "code": "MTN-25GB-61",
+            "desc": "25GB - 30 Days",
+            "price": 9000
+        },
+        {
+            "code": "MTN-BR30-30",
+            "desc": "30GB - 30 Days",
+            "price": 9000
+        },
+        {
+            "code": "MTN-34GB-30",
+            "desc": "34GB - 30 Days",
+            "price": 10000
+        },
+        {
+            "code": "MTN-40GB-9",
+            "desc": "36GB - 30 Days",
+            "price": 11000
+        },
+        {
+            "code": "MTN-BR45-30",
+            "desc": "60GB - 30 Days",
+            "price": 14500
+        },
+        {
+            "code": "MTN-65GB-16",
+            "desc": "65GB - 30 Days",
+            "price": 16000
+        },
+        {
+            "code": "MTN-75GB-13",
+            "desc": "75GB - 30 Days",
+            "price": 18000
+        },
+        {
+            "code": "MTN-BR120GB-24",
+            "desc": "120GB - 30 Days",
+            "price": 24000
+        },
+        {
+            "code": "MTN-150GB-60",
+            "desc": "150GB - 30DAYS",
+            "price": 30000
+        },
+        {
+            "code": "MTN-110GB-30",
+            "desc": "165GB - 30 Days",
+            "price": 35000
+        },
+        {
+            "code": "MTN-200GB-61",
+            "desc": "200GB - 30days",
+            "price": 37500
+        },
+        {
+            "code": "MTN-75GB-14",
+            "desc": "150GB - 60 Days",
+            "price": 40000
+        },
+        {
+            "code": "MTN-260GB-60",
+            "desc": "260GB - 30DAYS",
+            "price": 45000
+        },
+        {
+            "code": "MTN-BR400-3",
+            "desc": "450GB - 90 Days",
+            "price": 75000
+        },
+        {
+            "code": "MTN-150GB-16",
+            "desc": "480GB - 90 Days",
+            "price": 90000
+        },
+        {
+            "code": "MTN-1500GB-63",
+            "desc": "1.5TB - 365DAYS",
+            "price": 225000
+        }
+    ]},
+    "glo":{
+    "status": "ok",
+    "message": "Pricelist retrieved successfully",
+    "data": [
+        {
+            "code": "DATA-18",
+            "desc": "50MB - 1day",
+            "price": 50
+        },
+        {
+            "code": "DATA-21",
+            "desc": "150MB - 1day",
+            "price": 100
+        },
+        {
+            "code": "DATA-28",
+            "desc": "350MB - 2days",
+            "price": 200
+        },
+        {
+            "code": "DATA-27",
+            "desc": "1.35GB - 14days",
+            "price": 500
+        },
+        {
+            "code": "DATA-2",
+            "desc": "2.9GB - 30days",
+            "price": 1000
+        },
+        {
+            "code": "DATA-16",
+            "desc": "4.1GB - 30days",
+            "price": 1500
+        },
+        {
+            "code": "DATA-25",
+            "desc": "5.8GB - 30days",
+            "price": 2000
+        },
+        {
+            "code": "DATA-19",
+            "desc": "7.7GB - 30days",
+            "price": 2500
+        },
+        {
+            "code": "DATA-23",
+            "desc": "10GB - 30days",
+            "price": 3000
+        },
+        {
+            "code": "DATA-12",
+            "desc": "13.25GB - 30days",
+            "price": 4000
+        },
+        {
+            "code": "DATA-5",
+            "desc": "18.25GB - 30days",
+            "price": 5000
+        },
+        {
+            "code": "DATA-4",
+            "desc": "29.5GB - 30days",
+            "price": 8000
+        },
+        {
+            "code": "DATA-10",
+            "desc": "50GB - 30days",
+            "price": 10000
+        },
+        {
+            "code": "DATA-11",
+            "desc": "93GB - 30days",
+            "price": 15000
+        },
+        {
+            "code": "DATA-20",
+            "desc": "119GB - 30days",
+            "price": 18000
+        },
+        {
+            "code": "DATA-33",
+            "desc": "138GB - 30days",
+            "price": 20000
+        },
+        {
+            "code": "DATA-15",
+            "desc": "250MB - Night_1day",
+            "price": 25
+        },
+        {
+            "code": "DATA-30",
+            "desc": "500MB - Night_1day",
+            "price": 50
+        },
+        {
+            "code": "DATA-31",
+            "desc": "1GB - Night_5days",
+            "price": 100
+        },
+        {
+            "code": "DATA-24",
+            "desc": "7GB - Special_7days",
+            "price": 1500
+        },
+        {
+            "code": "DATA-37",
+            "desc": "1.25GB - Sunday_1day",
+            "price": 200
+        }
+    ]},
+    "airtel":{
+    "status": "ok",
+    "message": "Pricelist retrieved successfully",
+    "data": [
+        {
+            "code": "74.91",
+            "desc": "75MB - 1day",
+            "price": 75
+        },
+        {
+            "code": "99.91",
+            "desc": "100MB - 1day",
+            "price": 100
+        },
+        {
+            "code": "499.92",
+            "desc": "500MB - 7days",
+            "price": 500
+        },
+        {
+            "code": "499.91",
+            "desc": "1GB - 1day",
+            "price": 500
+        },
+        {
+            "code": "999.92",
+            "desc": "1.5GB - 7days",
+            "price": 1000
+        },
+        {
+            "code": "999.91",
+            "desc": "3.0GB - 2days",
+            "price": 1000
+        },
+        {
+            "code": "5999.91",
+            "desc": "18GB - 30days",
+            "price": 6000
+        },
+        {
+            "code": "2499.91",
+            "desc": "6GB - 7days",
+            "price": 2500
+        },
+        {
+            "code": "4999.91",
+            "desc": "18GB - 7days",
+            "price": 5000
+        },
+        {
+            "code": "1499.93",
+            "desc": "2GB - 30days",
+            "price": 1500
+        },
+        {
+            "code": "1999.91",
+            "desc": "3.0GB - 30days",
+            "price": 2000
+        },
+        {
+            "code": "2499.92",
+            "desc": "4GB - 30days",
+            "price": 2500
+        },
+        {
+            "code": "2999.92",
+            "desc": "8GB - 30days",
+            "price": 3000
+        },
+        {
+            "code": "3999.91",
+            "desc": "10GB - 30days",
+            "price": 4000
+        },
+        {
+            "code": "4999.92",
+            "desc": "13GB - 30days",
+            "price": 5000
+        },
+        {
+            "code": "7999.91",
+            "desc": "25GB - 30days",
+            "price": 8000
+        },
+        {
+            "code": "9999.91",
+            "desc": "35GB - 30days",
+            "price": 10000
+        },
+        {
+            "code": "14999.91",
+            "desc": "60GB - 30days",
+            "price": 15000
+        },
+        {
+            "code": "19999.91",
+            "desc": "100GB - 30days",
+            "price": 20000
+        },
+        {
+            "code": "29999.91",
+            "desc": "160GB - 30days",
+            "price": 30000
+        },
+        {
+            "code": "39999.91",
+            "desc": "210GB - 30days",
+            "price": 40000
+        },
+        {
+            "code": "49999.91",
+            "desc": "300GB - 90days",
+            "price": 50000
+        },
+        {
+            "code": "59999.91",
+            "desc": "350GB - 120days",
+            "price": 60000
+        },
+        {
+            "code": "99999.91",
+            "desc": "650GB - 365days",
+            "price": 100000
+        }
+    ]},
+    "9mobile":{
+    "status": "ok",
+    "message": "Pricelist retrieved successfully",
+    "data": [
+        {
+            "code": "9MO-40MB-1",
+            "desc": "N50 Daily",
+            "price": 50
+        },
+        {
+            "code": "9MO-133MB-2",
+            "desc": "N100 Daily",
+            "price": 100
+        },
+        {
+            "code": "9MO-250MB-3",
+            "desc": "N150 Daily",
+            "price": 150
+        },
+        {
+            "code": "9MO-250MB-4",
+            "desc": "N200 Daily",
+            "price": 200
+        },
+        {
+            "code": "9MO-750MB-5",
+            "desc": "N500 7-Daily",
+            "price": 500
+        },
+        {
+            "code": "9MO-3.4GB-6",
+            "desc": "N1500 7-Daily",
+            "price": 1500
+        },
+        {
+            "code": "9MO-2GB-7",
+            "desc": "N1000 1-Monthly",
+            "price": 1000
+        },
+        {
+            "code": "9MO-2.3GB-8",
+            "desc": "N1200 1-Monthly",
+            "price": 1200
+        },
+        {
+            "code": "9MO-4.5GB-9",
+            "desc": "N2000 1-Monthly",
+            "price": 2000
+        },
+        {
+            "code": "9MO-5.2GB-10",
+            "desc": "N2500 1-Monthly",
+            "price": 2500
+        },
+        {
+            "code": "9MO-6.2GB-11",
+            "desc": "N3000 1-Monthly",
+            "price": 3000
+        },
+        {
+            "code": "9MO-8.4GB-12",
+            "desc": "N4000 1-Monthly",
+            "price": 4000
+        },
+        {
+            "code": "9MO-11.4GB-13",
+            "desc": "N5000 1-Monthly",
+            "price": 5000
+        }
+    ]}
+}

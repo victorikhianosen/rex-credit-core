@@ -1,0 +1,350 @@
+.image-background {
+    background-size: cover;
+    padding: 20px;
+}
+
+.notch {
+    height: 20px;
+}
+
+.box1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+
+.box2 {
+    display: flex;
+    align-items: center;
+}
+
+.img {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.wlc {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.notification-box {
+    cursor: pointer;
+}
+
+.notifi {
+    width: 30px;
+    height: 30px;
+}
+
+.card-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.eye-box {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+}
+
+.dashboard-wallet-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    width: 80%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sav-bal, .balance-text, .bottom-box-text-head, .bottom-box-text-body {
+    text-align: center;
+}
+
+.sav-bal {
+    font-size: 16px;
+    color: #666;
+}
+
+.balance-text {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.bottom-box {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+}
+
+.bottom-box2 {
+    text-align: center;
+}
+
+.scroll-view {
+    padding: 20px 0;
+}
+
+.lower-sec {
+    padding: 0 10px;
+}
+
+.quick-action-text {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.cards-box {
+    display: flex;
+    overflow-x: scroll;
+    padding: 10px 0;
+}
+
+.quick-action-card {
+    margin-right: 10px;
+}
+
+.quick-action-cards {
+    width: 50px;
+    height: 50px;
+}
+
+.paginator {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.activate-card-box {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: #fff;
+    border-radius: 10px;
+    margin: 20px 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.activate-card-box-left {
+    width: 5px;
+    height: 100%;
+    background-color: yellow;
+    margin-right: 10px;
+}
+
+.activate-card-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.activate-card-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.activate-card-head {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.activate-card-desc {
+    color: #666;
+}
+
+.loan-status-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.loan-status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.loan-type {
+    font-weight: bold;
+}
+
+.loan-status {
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.loan-amount {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.loan-status-desc {
+    color: #bbb;
+    margin-top: 10px;
+}
+
+.loan-withdrawal-info {
+    color: yellow;
+    margin-top: 10px;
+}
+
+.loan-history-card {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: #fff;
+    border-radius: 10px;
+    margin: 20px 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.loan-history-icon {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.loan-history-content {
+    flex: 1;
+}
+
+.loan-history-title {
+    font-weight: bold;
+}
+
+.loan-history-desc {
+    color: #666;
+}
+
+.loan-history-arrow {
+    width: 20px;
+    height: 20px;
+}
+
+.transactions-section {
+    padding: 20px 10px;
+}
+
+.transaction-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.header-text {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.arrow-forward {
+    width: 20px;
+    height: 20px;
+}
+
+.list-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.list-empty-icon {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+}
+
+.no-trans {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.start-saving-button {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background: yellow;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.create-group-plus-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.create-group-text {
+    font-weight: bold;
+}
+
+.transaction-list {
+    display: flex;
+    flex-direction: column```css
+}
+
+.transaction-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.transaction-icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+}
+
+.transaction-details {
+    flex: 1;
+}
+
+.transaction-desc {
+    font-weight: bold;
+}
+
+.transaction-date {
+    color: #666;
+}
+
+.transaction-amount {
+    text-align: right;
+}
+
+.amount-paid {
+    font-weight: bold;
+    color: #333;
+}
+
+.transaction-divider {
+    height: 1px;
+    background: #ccc;
+    margin: 10px 0;
+}
+
+.bottom-padding {
+    height: 50px;
+}

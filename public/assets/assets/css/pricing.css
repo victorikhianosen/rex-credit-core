@@ -1,0 +1,116 @@
+@font-face {
+    font-family: DM_Sans;
+    src: url(/DM_Sans/DMSans-Regular.ttf);
+}
+
+body {
+    background-color: #f5f9fc;
+    /* font-family: DM_Sans; */
+    font-weight: 400;
+}
+
+.pricing-card {
+    border: 1px solid #5151ff;
+    border-radius: 10px;
+    background-color: #fff;
+    margin-top: 20px;
+}
+
+.check-icon {
+    color: #5151ff;
+}
+
+.plan-name {
+    color: #5151ff;
+}
+
+.feature {
+    color: #5151ff;
+}
+
+.buy-plan-btn {
+    border-radius: 20px !important;
+    width: 120px !important;
+    background-color: #5151ff !important;
+    color: #fff !important;
+    margin-top: 30px !important;
+}
+
+.pricing-card:hover {
+    border: 2px solid #fff;
+    border-radius: 10px;
+    background-color: #9292f3;
+    margin-top: 20px;
+}
+
+.pricing-card:hover .check-icon {
+    color: #fff;
+}
+
+.pricing-card:hover .plan-name {
+    color: #fff;
+}
+
+.pricing-card:hover .feature {
+    color: #fff;
+}
+
+.pricing-card:hover .buy-plan-btn {
+    background-color: #fff !important;
+    color: #5151ff !important;
+}
+
+.plan-feature-div {
+    /* background-color: red; */
+    margin-top: 15px !important;
+    padding-inline: 30px !important;
+}
+
+.plan-feature {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-block: 10px;
+}
+
+.discount-btn {
+    border-radius: 50% !important;
+    width: 35px !important;
+    height: 35px;
+    background-color: #5151ff !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    /* text-align: center; */
+    align-items: center !important;
+    display: flex;
+    justify-content: center !important;
+    padding: 2px !important;
+    /* margin-top: 30px !important; */
+}
+
+.pricing-card:hover .discount-btn {
+    background-color: #fff !important;
+    color: #5151ff !important;
+    align-items: center !important;
+    display: flex;
+    justify-content: center !important;
+    padding: 2px !important;
+}
+
+#billed {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    /* height: 50px; */
+    /* background-color: red; */
+}
+
+#monthly , #yearly{
+    display: flex;
+    flex-direction: row; 
+    align-items: center;
+    justify-content: center;
+    margin-inline: 20px;
+}

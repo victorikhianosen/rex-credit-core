@@ -1,0 +1,25 @@
+Borrower Unique Number,Loan #,Loan Product,Disbursed By,Principal Amount,Loan Release Date,Loan Interest,Loan Interest Period,Loan Duration,Loan Duration Period,Repayment Cycle,Number of Repayments,Description 
+101,427,Business Loan,Cash,800,02/05/2017,10,Per Month,3,Months,Weekly,12,Agreement signed and loan released
+102,428,Business Loan,Cash,800,02/05/2017,10,Per Month,3,Months,Weekly,12,
+103,429,Business Loan,Cash,600,02/05/2017,10,Per Month,3,Months,Weekly,12,Collateral deposited
+104,430,Business Loan,Cash,1000,02/05/2017,8,Per Month,3,Months,Weekly,12,
+105,431,Business Loan,Cash,800,02/05/2017,10,Per Month,6,Months,Weekly,24,Loan released at 4pm
+106,432,Business Loan,Cash,600,02/05/2017,10,Per Month,6,Months,Weekly,24,
+107,433,Business Loan,Cash,1000,02/05/2017,10,Per Month,6,Months,Weekly,24,
+108,434,Personal Loan,Cheque ,800,10/09/2017,10,Per Month,6,Months,Weekly,24,
+109,435,Personal Loan,Cheque ,600,10/09/2017,50,Per Month,6,Months,Weekly,24,
+110,436,Personal Loan,Cheque ,800,10/09/2017,10,Per Month,6,Months,Weekly,24,
+111,437,Personal Loan,Cheque ,700,10/09/2017,10,Per Month,6,Months,Monthly ,12,
+112,438,Personal Loan,Online Transfer,800,10/09/2017,10,Per Month,6,Months,Monthly ,12,
+113,439,Personal Loan,Online Transfer,700,10/09/2017,10,Per Month,6,Months,Monthly ,12,
+114,440,Personal Loan,Online Transfer,600,10/09/2017,10,Per Month,6,Months,Monthly ,12,
+115,441,Personal Loan,Online Transfer,800,10/09/2017,8,Per Month,6,Months,Monthly ,12,
+116,442,Personal Loan,Online Transfer,700,08/08/2017,10,Per Month,6,Months,Monthly ,12,
+117,443,Personal Loan,Online Transfer,800,08/08/2017,10,Per Month,12,Months,Monthly ,12,
+118,444,Personal Loan,Online Transfer,700,08/08/2017,10,Per Month,12,Months,Monthly ,12,
+119,445,Personal Loan,Online Transfer,800,08/08/2017,10,Per Month,12,Months,Monthly ,12,
+120,446,Personal Loan,Online Transfer,700,08/08/2017,10,Per Month,12,Months,Monthly ,12,
+121,447,Personal Loan,Online Transfer,700,08/08/2017,7,Per Month,12,Months,Bimonthly ,24,
+122,448,Personal Loan,Online Transfer,500,08/08/2017,10,Per Month,12,Months,Bimonthly ,24,
+123,449,Business Loan,Online Transfer,800,08/08/2017,10,Per Month,12,Months,Bimonthly ,24,
+124,450,Business Loan,Online Transfer,700,08/08/2017,10,Per Month,12,Months,Bimonthly ,24,

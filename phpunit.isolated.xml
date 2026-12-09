@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Isolated">
+            <file>tests/Unit/FaqAnswerServiceTest.php</file>
+            <file>tests/Feature/Bot/AccountSummaryActionTest.php</file>
+            <file>tests/Feature/BatchUploadPostingPreviewTest.php</file>
+            <file>tests/Feature/CollectionScheduleMergeTest.php</file>
+            <file>tests/Feature/EndOfDayTransactionsReportTest.php</file>
+            <file>tests/Feature/Pos/ReservedTransferAccountPoolTest.php</file>
+            <file>tests/Feature/PostSavingsInterestJobTest.php</file>
+            <file>tests/Feature/SavingsLedgerSecondLegBalanceTest.php</file>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <!-- Throwaway keys used ONLY by the test suite. They are not, and must
+             never be, the values used in any real environment. The suite is
+             self-contained: no committed .env.testing is required to run it. -->
+        <env name="APP_KEY" value="base64:E0fKpib5Q2N3xRXREL4W93e6Df6s9NA8wkGXi5+nWMQ="/>
+        <env name="JWT_SECRET" value="T8g83QhD1GsVc8MngrN0cnVyvVdz2pKwh+TgiSd1CfQpxhoKY+60+uvAaei8EgBE"/>
+        <env name="JWT_ALGO" value="HS256"/>
+        <env name="COMPANY_ID" value="1"/>
+        <env name="BILLS_PROVIDER" value="buypower"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_DRIVER" value="array"/>
+        <env name="DB_CONNECTION" value="mysql"/>
+        <env name="DB_HOST" value="127.0.0.1"/>
+        <env name="DB_PORT" value="8889"/>
+        <!-- Legacy tests that create their own minimal tables (some call
+             Schema::dropAllTables()), so they cannot share rexcore_test with the
+             schema-dump suite. Run with: vendor/bin/phpunit -c phpunit.isolated.xml
+             Rewrite them onto the shared fixtures, then delete this file.
+             tests/CreatesApplication.php refuses to run unless the name ends in
+             "_test" and differs from the DB_DATABASE in .env. -->
+        <env name="DB_DATABASE" value="rexcore_isolated_test"/>
+        <env name="DB_USERNAME" value="root"/>
+        <env name="DB_PASSWORD" value="root"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+    </php>
+</phpunit>

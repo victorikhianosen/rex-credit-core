@@ -1,0 +1,239 @@
+
+{
+    "DSTV": 
+    {
+    "status": "success",
+    "data": [
+        {
+            "provider": "DSTV",
+            "code": "260",
+            "desc": "Compact",
+            "price": 19000
+        },
+        {
+            "provider": "DSTV",
+            "code": "269",
+            "desc": "Compact Plus",
+            "price": 30000
+        },
+        {
+            "provider": "DSTV",
+            "code": "274",
+            "desc": "Premium",
+            "price": 44500
+        },
+        {
+            "provider": "DSTV",
+            "code": "1478",
+            "desc": "Confam",
+            "price": 11000
+        },
+        {
+            "provider": "DSTV",
+            "code": "1479",
+            "desc": "Yanga",
+            "price": 6000
+        },
+        {
+            "provider": "DSTV",
+            "code": "1480",
+            "desc": "Padi",
+            "price": 4400
+        },
+        {
+            "provider": "DSTV",
+            "code": "1481",
+            "desc": "Asian",
+            "price": 14900
+        },
+        {
+            "provider": "DSTV",
+            "code": "1483",
+            "desc": "PremiumAsia",
+            "price": 50500
+        },
+        {
+            "provider": "DSTV",
+            "code": "1485",
+            "desc": "Premium + French",
+            "price": 69000
+        }
+    ]},
+    "GOTV": 
+    {
+    "status": "success",
+    "data": [
+        {
+            "provider": "GOTV",
+            "code": "1475",
+            "desc": "supa plus",
+            "price": 16800
+        },
+        {
+            "provider": "GOTV",
+            "code": "1505",
+            "desc": "jinja bouquet",
+            "price": 3900
+        },
+        {
+            "provider": "GOTV",
+            "code": "1506",
+            "desc": "supa",
+            "price": 11400
+        },
+        {
+            "provider": "GOTV",
+            "code": "1507",
+            "desc": "Max bouquet",
+            "price": 8500
+        },
+        {
+            "provider": "GOTV",
+            "code": "1508",
+            "desc": "Jolli bouquet",
+            "price": 5800
+        },
+        {
+            "provider": "GOTV",
+            "code": "1509",
+            "desc": "Jinja",
+            "price": 3300
+        },
+        {
+            "provider": "GOTV",
+            "code": "1510",
+            "desc": "Supa Plus GOTV",
+            "price": 15700
+        },
+        {
+            "provider": "GOTV",
+            "code": "1514",
+            "desc": "Smallie",
+            "price": 1575
+        },
+        {
+            "provider": "GOTV",
+            "code": "1515",
+            "desc": "smallie IP3",
+            "price": 5100
+        },
+        {
+            "provider": "GOTV",
+            "code": "1516",
+            "desc": "smallie IP12",
+            "price": 15000
+        },
+        {
+            "provider": "GOTV",
+            "code": "1517",
+            "desc": "Supa Plus Bouquet",
+            "price": 13900
+        }
+    ]},
+    "STARTIMES":{
+    "status": "success",
+    "data": [
+        {
+            "provider": "STARTIMES",
+            "code": "sb1",
+            "desc": "StarTimes Nova (Antenna)",
+            "price": 600
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb2",
+            "desc": "StarTimes Nova (Antenna)",
+            "price": 1900
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb3",
+            "desc": "StarTimes Basic (Antenna)",
+            "price": 1250
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb4",
+            "desc": "StarTimes Basic (Antenna)",
+            "price": 3700
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb5",
+            "desc": "StarTimes Classic (Antenna)",
+            "price": 1900
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb6",
+            "desc": "StarTimes Classic (Antenna)",
+            "price": 5500
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb7",
+            "desc": "StarTimes Super (Antenna)",
+            "price": 3000
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb8",
+            "desc": "StarTimes Super (Antenna)",
+            "price": 8800
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb9",
+            "desc": "StarTimes Nova (Dish)",
+            "price": 650
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb10",
+            "desc": "StarTimes Nova (Dish)",
+            "price": 1900
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb11",
+            "desc": "StarTimes Basic (Dish)",
+            "price": 1550
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb12",
+            "desc": "StarTimes Basic (Dish)",
+            "price": 4700
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb13",
+            "desc": "StarTimes Classic (Dish)",
+            "price": 2300
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb14",
+            "desc": "StarTimes Classic (Dish)",
+            "price": 6800
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb15",
+            "desc": "StarTimes Super (Dish)",
+            "price": 3000
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb16",
+            "desc": "StarTimes Super (Dish)",
+            "price": 9000
+        },
+        {
+            "provider": "STARTIMES",
+            "code": "sb17",
+            "desc": "StarTimes Chinese (Dish)",
+            "price": 19000
+        }
+    ]}
+}

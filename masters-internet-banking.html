@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rex Business — Contract Financing</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: { colors: {
+    rex: { navy:'#062b70', blue:'#a9c9ff', pale:'#eff4ff', panel:'#f1f5ff',
+           text:'#17294c', muted:'#71809b', border:'#d5def1' }
+  }, fontFamily: { sans:['Inter','Arial','sans-serif'] } }
+}
+</script>
+<style>
+:root{--navy:#062b70;--blue:#a9c9ff;--pale:#eff4ff;--panel:#f1f5ff;--text:#17294c;--muted:#71809b;--border:#d5def1}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#101828;font-family:Inter,Arial,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+.sidebar{width:250px;position:fixed;inset:0 auto 0 0;background:#f1f5ff;border-right:1px solid #d2dbed;z-index:20;display:flex;flex-direction:column}
+.logo{height:76px;border-bottom:1px solid #d2dbed;padding:19px 24px;color:var(--navy);font-weight:900;font-size:34px;letter-spacing:-2px;line-height:27px}
+.logo small{display:block;font-size:7px;letter-spacing:3px;margin-left:2px;line-height:10px}
+.nav-label{padding:25px 24px 14px;color:#9299a7;font-size:13px}
+.nav-item{height:56px;display:flex;align-items:center;gap:12px;padding:0 42px;color:#838b99;font-size:14px;cursor:pointer}
+.nav-item:hover,.nav-item.active{color:var(--navy);background:#e8efff}
+.nav-icon{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;color:#333}
+.help{margin-top:auto;height:57px;border-top:1px solid #d2dbed;display:flex;align-items:center;padding:0 17px;color:#3f4f6d;gap:10px}
+.topbar{height:76px;position:fixed;left:250px;right:0;top:0;background:#fff;border-bottom:1px solid #d5dceb;z-index:15;display:flex;align-items:center;justify-content:flex-end;padding:0 24px;gap:16px;box-shadow:0 1px 2px #17294c0d}
+.top-pill{height:40px;border:2px solid #d4dced;border-radius:7px;padding:0 12px;display:flex;align-items:center;gap:10px;color:#233b68;font-size:12px;font-weight:700;background:white}
+.user-pill{height:40px;background:#dce3f5;border-radius:7px;padding:0 14px;font-weight:700;color:#1d2639}
+.layout{margin-left:250px;padding-top:76px;min-height:100vh;padding-bottom:58px}
+.workspace{display:grid;grid-template-columns:minmax(600px, 1fr) 465px;height:calc(100vh - 133px);min-height:0;overflow:hidden}
+.main-panel{padding:60px 40px 55px;display:flex;justify-content:center;background:white;height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.form-wrap{width:min(100%,575px)}
+.right-panel{background:#f1f5ff;padding:148px 32px 40px;height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;position:relative}
+.page-title{font-size:21px;line-height:1.25;font-weight:750;color:#080808;margin:0 0 7px}
+.sub-title{font-size:12px;color:#9a9a9a;margin:0 0 20px}
+.step-label{color:#5978ad;font-size:14px;margin-bottom:8px}
+.progress{height:6px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:28px}
+.progress>span{height:100%;display:block;background:#a9c9ff;border-radius:10px;transition:width .25s}
+.section-title{font-size:18px;font-weight:750;margin:0 0 27px;color:#080808}
+.field{margin-bottom:26px}
+.field label{display:block;font-size:14px;color:#101010;margin-bottom:7px}
+.req{color:#e11d48}
+.control{height:45px;width:100%;border:1px solid transparent;border-radius:11px;background:#f0f4ff;padding:0 12px;color:#1d2b47;outline:none}
+.control:focus{border-color:#9ab9f8;box-shadow:0 0 0 3px #dce8ff}
+textarea.control{height:62px;padding-top:12px;resize:vertical}
+.hint{font-size:11px;color:#4c5b75;margin-top:6px}
+.inline-control{display:flex;align-items:center;gap:8px;background:#f0f4ff;border-radius:11px;padding:6px 8px 6px 12px;height:45px}
+.inline-control input{background:transparent;border:0;outline:none;min-width:0;flex:1;color:#1d2b47}
+.btn{border:0;border-radius:8px;padding:11px 24px;cursor:pointer;font-weight:600;transition:.15s}
+.btn-primary{background:var(--navy);color:white}
+.btn-primary:hover{background:#0b3a8e}
+.btn-light{background:#b3d0ff;color:#092d6b}
+.btn-light:hover{background:#9fc2ff}
+.btn-soft{background:#dce7ff;color:#092d6b}
+.btn-small{padding:8px 14px;font-size:12px}
+.actions{display:flex;gap:16px;margin-top:32px}
+.repayment{background:#edfff5;border:1px solid #b8f0d0;border-radius:12px;padding:20px;margin:30px 0 0;color:#3c4d66}
+.repayment strong{display:block;font-size:20px;color:#24334f;margin:7px 0}
+.alert{border-radius:10px;padding:13px 16px;background:#fff3c9;color:#435574;font-size:12px;line-height:1.5;margin:0 0 26px;display:flex;gap:12px;align-items:center}
+.alert .symbol{color:#ffb800;font-size:17px}
+.upload-box{height:74px;border-radius:8px;background:#f0f4ff;display:flex;align-items:center;padding:12px 18px;gap:14px;margin-top:7px}
+.upload-icon{width:34px;height:34px;border-radius:8px;background:#d8e5ff;color:#8baef3;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.upload-copy{flex:1;min-width:0;color:#64718f}
+.upload-copy b{display:block;color:#66718e;font-size:13px}
+.upload-copy small{font-size:11px;color:#8296bd}
+.upload-box button{background:white;color:#607195;border-radius:7px;padding:8px 17px}
+.file-name{font-size:11px;color:#16834a;margin-top:5px}
+.add-contract{display:flex;justify-content:flex-end;margin-top:12px}
+.add-contract button{border-radius:7px;background:#dce7ff;color:#082c69;padding:10px 17px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.tab{height:49px;border-radius:13px;background:#f0f4ff;color:#46536d;font-weight:700}
+.tab.active{background:#dce7ff;border:2px solid var(--navy);color:var(--navy)}
+.guarantee-option{border-radius:17px;background:#f5f7ff;padding:18px 21px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;cursor:pointer;border:2px solid transparent}
+.guarantee-option.selected{border-color:transparent}
+.guarantee-option b{color:var(--navy);font-size:14px}
+.guarantee-option small{display:block;color:#6c7fa5;margin-top:5px}
+.radio{width:21px;height:21px;border:2px solid #111;border-radius:50%;display:grid;place-items:center}
+.selected .radio{border-color:var(--navy)}
+.selected .radio:after{content:'';width:11px;height:11px;background:var(--navy);border-radius:50%}
+.checklist-art{font-size:65px;line-height:1;margin-bottom:10px}
+.checklist-title{font-size:20px;font-weight:750;margin:0 0 10px;color:#080808}
+.checklist-desc{font-size:12px;color:#a0a0a0;margin-bottom:32px}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{display:flex;align-items:center;gap:13px;min-height:45px;position:relative;font-size:14px;color:#151515}
+.checklist li:not(:last-child):after{content:'';position:absolute;left:10px;top:31px;height:26px;width:3px;background:#092e71}
+.check{width:21px;height:21px;background:#d7e4ff;border-radius:5px;color:#092e71;display:grid;place-items:center;font-weight:800;font-size:13px;z-index:1;flex:none}
+.checklist li.done b{font-weight:750}
+.footer{position:fixed;bottom:0;left:250px;right:0;height:57px;background:#fff;border-top:1px solid #d5dceb;z-index:14;display:flex;align-items:center;justify-content:center;color:#596987;font-size:12px;text-align:center;padding:0 15px}
+.summary{padding:16px 32px 50px}
+.summary-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.summary-meta{background:#f0f4ff;padding:12px;border-radius:2px;color:#8a94a8;font-size:12px;display:flex;gap:28px;flex-wrap:wrap;margin-bottom:24px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.summary-card{border:1px solid #d4dced;border-radius:9px;padding:16px}
+.summary-card h3{font-size:14px;font-weight:750;margin:0 0 25px;border-bottom:1px solid #d4dced;padding-bottom:25px}
+.summary-row{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;margin:0 0 17px;font-size:14px}
+.summary-row span:first-child{color:#999}
+.docs{grid-column:1 / 2}
+.doc-row{display:flex;align-items:center;gap:16px;margin:13px 0;color:#263653}
+.doc-thumb{width:56px;height:56px;border-radius:8px;background:#f0f4ff;display:grid;place-items:center;font-size:23px}
+.modal-backdrop{position:fixed;inset:0;background:#17213d80;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.show{display:flex}
+.modal{width:min(100%,455px);background:white;border-radius:12px;padding:44px 24px 24px;text-align:center;position:relative;box-shadow:0 20px 50px #17213d35}
+.modal h2{font-size:20px;color:var(--navy);font-weight:750;margin:0 0 14px}
+.modal p{color:#6480b2;line-height:1.55;margin:0 0 24px}
+.modal-close{position:absolute;right:14px;top:12px;border:0;background:#edf2ff;color:#8293b5;border-radius:50%;width:30px;height:30px;font-size:20px;cursor:pointer}
+.modal-actions{display:flex;gap:12px}
+.modal-actions button{flex:1}
+.mobile-menu{display:none}
+@media(max-width:1150px){
+ .workspace{grid-template-columns:minmax(0,1fr) 340px}
+ .right-panel{padding:125px 24px 35px}
+ .main-panel{padding-left:28px;padding-right:28px}
+}
+@media(max-width:850px){
+ .workspace{height:auto;min-height:calc(100vh - 119px);overflow:visible}
+ .main-panel,.right-panel{height:auto;overflow:visible;overscroll-behavior:auto;scrollbar-gutter:auto}
+ .sidebar{width:220px;transform:translateX(-100%);transition:transform .2s}
+ .sidebar.open{transform:translateX(0)}
+ .topbar{left:0;padding:0 14px;height:65px}
+ .layout{margin-left:0;padding-top:65px}
+ .footer{left:0;height:auto;min-height:54px;font-size:10px}
+ .workspace{display:flex;flex-direction:column}
+ .main-panel{padding:35px 20px 40px;order:1}
+ .right-panel{order:2;padding:35px 24px}
+ .form-wrap{max-width:620px}
+ .mobile-menu{display:block;margin-right:auto;border:0;background:#f0f4ff;border-radius:8px;padding:9px 12px;color:var(--navy)}
+ .top-pill{font-size:10px;padding:0 8px;height:36px}
+ .user-pill{height:36px;padding:0 9px;font-size:12px}
+ .right-panel{min-height:auto}
+ .checklist-art{font-size:45px}
+}
+@media(max-width:560px){
+ .topbar{gap:7px}
+ .top-pill.account{display:none}
+ .top-pill.business{max-width:130px;overflow:hidden;white-space:nowrap}
+ .main-panel{padding:28px 16px 35px}
+ .page-title{font-size:20px}
+ .section-title{font-size:17px}
+ .summary{padding:14px}
+ .summary-grid{grid-template-columns:1fr}
+ .docs{grid-column:auto}
+ .summary-meta{gap:10px;flex-direction:column}
+ .modal-actions{flex-direction:column}
+ .actions .btn{flex:1;padding:11px 12px}
+ .tabs{gap:7px}
+ .tab{font-size:12px}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="logo">rex<span style="color:#83a9f8">X</span><small>BUSINESS</small></div>
+  <div class="nav-label">Main Menu</div>
+  <div class="nav-item"><span class="nav-icon">▦</span>My Dashboard</div>
+  <div class="nav-item"><span class="nav-icon">▣</span>Businesses</div>
+  <div class="nav-item active"><span class="nav-icon">▱</span>Loan Applications</div>
+  <div class="nav-item"><span class="nav-icon">▱</span>Active Loans</div>
+  <div class="nav-item"><span class="nav-icon">▧</span>Target Savings</div>
+  <div class="nav-item"><span class="nav-icon">▧</span>Fixed Deposit</div>
+  <div class="nav-item"><span class="nav-icon">▱</span>Offers &amp; IPO</div>
+  <div class="help"><span>▤</span> HELP CENTER</div>
+</aside>
+
+<header class="topbar">
+  <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+  <div class="top-pill account">♙ &nbsp; Account No: 2200000082 <span style="color:#aab4c7">▢</span></div>
+  <div class="top-pill business">▣ &nbsp; Raphael Mcgee &nbsp;⌄</div>
+  <button class="user-pill">◉ &nbsp; Rhoda⌄</button>
+</header>
+
+<div class="layout">
+  <div class="workspace" id="wizardWorkspace">
+    <main class="main-panel">
+      <div class="form-wrap" id="formContent"></div>
+    </main>
+    <aside class="right-panel" id="rightPanel">
+      <div class="checklist-art">📋</div>
+      <h2 class="checklist-title">Application Checklist</h2>
+      <p class="checklist-desc">For regulatory compliance, please provide accurate information</p>
+      <ul class="checklist" id="checklist"></ul>
+    </aside>
+  </div>
+  <section class="summary hidden" id="summaryPage">
+    <div class="summary-head">
+      <div><button class="btn btn-soft btn-small" onclick="showWizard()">‹ &nbsp;Back</button><h1 class="page-title" style="margin-top:12px">Application Summary</h1><p class="sub-title" style="margin:0">For regulatory compliance, please provide accurate information</p></div>
+      <button class="top-pill" onclick="window.print()">⇩ &nbsp;Export PDF</button>
+    </div>
+    <div class="summary-meta"><span>Application ID: <b style="color:#263653">738</b></span><span>Submitted on: <b style="color:#263653">November 13, 2026</b></span><span>Status: <b style="color:#263653">Pending Review</b></span></div>
+    <div class="summary-grid">
+      <div class="summary-card"><h3>Business Details</h3>
+        <div class="summary-row"><span>Business Name:</span><span>Raphael Mcgee</span></div>
+        <div class="summary-row"><span>Business Reg. Number:</span><span>-</span></div>
+        <div class="summary-row"><span>Business Type:</span><span>Not Registered</span></div>
+        <div class="summary-row"><span>Business Address:</span><span>Non deserunt et iure laborum delectus corporis</span></div>
+        <div class="summary-row"><span>Tax Identification Number:</span><span>-</span></div>
+      </div>
+      <div class="summary-card"><h3>Loan Details</h3>
+        <div class="summary-row"><span>Requested Amount:</span><span id="sumAmount">1,000.00</span></div>
+        <div class="summary-row"><span>Tenor:</span><span id="sumTenor">30 days</span></div>
+        <div class="summary-row"><span>Repayment Bank Account:</span><span id="sumBank">-</span></div>
+        <div class="summary-row"><span>Collateral Type:</span><span>Contract Financing</span></div>
+        <hr style="border:0;border-top:1px solid #d4dced;margin:20px 0">
+        <div>📄 &nbsp; Proof of Ownership not available</div>
+      </div>
+      <div class="summary-card docs"><h3>Uploaded Documents</h3><div id="summaryDocs"></div></div>
+    </div>
+  </section>
+</div>
+<footer class="footer">Rex Business is a product of RexCredit Limited (<b>&nbsp;RC 1640088</b>). Banking services are provided by our affiliate, Rex Microfinance Bank (<b>&nbsp;RC 1640088</b>).</footer>
+
+<div class="modal-backdrop" id="successModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2>Your Application has been Submitted<br>Successfully!</h2>
+    <p>We’ve received your contract financing request. Our team is reviewing the details and will get back to you within 24–48 hours.</p>
+    <div class="modal-actions"><button class="btn btn-light" onclick="closeModal()">Close</button><button class="btn btn-primary" onclick="openSummary()">View Application</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="repaymentModal">
+  <div class="modal"><button class="modal-close" onclick="hideRepayment()">×</button><h2>Repayment Estimate</h2><p id="repaymentDetail">Enter a loan amount and duration to view your repayment.</p><button class="btn btn-primary" onclick="hideRepayment()">Done</button></div>
+</div>
+<script>
+const state = {
+ step:1, purpose:'', amount:'', duration:'30', counterparty:'', contractType:'',
+ contractValue:'', execution:'', bank:'', account:'0033248539', accountName:'Auto-filled',
+ phone:'08012345678', bankTab:'account', guarantee:'personal', collateralType:'',
+ collateralDescription:'', files:{}, contracts:1
+};
+const labels=['Basic Loan Details','Commercial Invoice Details','Financial Info','Corporate / Personal Guarantee','Collateral Letter'];
+const requiredSteps=[1,2,3,4,5];
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function field(label, name, placeholder='', opts={}) {
+ const value=state[name]||'';
+ const req=opts.required===false?'':' <span class="req">*</span>';
+ const type=opts.type||'text';
+ if(opts.select){
+   return `<div class="field"><label>${label}${req}</label><select class="control" name="${name}" onchange="setValue('${name}',this.value)"><option value="">${placeholder}</option>${opts.select.map(x=>`<option ${value===x?'selected':''}>${x}</option>`).join('')}</select>${opts.hint?`<div class="hint">${opts.hint}</div>`:''}</div>`;
+ }
+ if(opts.textarea) return `<div class="field"><label>${label}${req}</label><textarea class="control" name="${name}" placeholder="${placeholder}" oninput="setValue('${name}',this.value)">${esc(value)}</textarea></div>`;
+ return `<div class="field"><label>${label}${req}</label><input class="control" type="${type}" name="${name}" value="${esc(value)}" placeholder="${placeholder}" oninput="setValue('${name}',this.value)">${opts.hint?`<div class="hint">${opts.hint}</div>`:''}</div>`;
+}
+function upload(label,key,description='PDF or JPEG',extra=''){
+ const name=state.files[key]||'';
+ return `<div class="field"><label>${label} <span class="req">*</span></label>${extra?`<div class="alert" style="background:#edfff5;color:#16a05b;margin:0 0 8px">${extra}</div>`:''}<div class="upload-box"><div class="upload-icon">▤</div><div class="upload-copy"><b>${name?esc(name):label}</b><small>${name?'File selected':description}</small></div><input id="file-${key}" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden onchange="fileSelected('${key}',this)"><button type="button" onclick="document.getElementById('file-${key}').click()">${name?'Replace':'Upload'}</button></div></div>`;
+}
+function progress(step){return `<div class="step-label">Step ${step}</div><div class="progress"><span style="width:${Math.min(step/6*100,100)}%"></span></div>`}
+function commonHeader(title,step){return `<h1 class="page-title">${title}</h1><p class="sub-title">For regulatory compliance, please provide accurate information</p>${progress(step)}`}
+function actions(prev=true,next='Proceed'){return `<div class="actions">${prev?'<button class="btn btn-light" onclick="go(-1)">Previous</button>':''}<button class="btn btn-primary" onclick="go(1)">${next}</button></div>`}
+function renderChecklist(){
+ document.getElementById('checklist').innerHTML=labels.map((x,i)=>`<li class="${state.step>i+1?'done':''}"><span class="check">${state.step>i+1?'✓':'✓'}</span><span ${state.step===i+1?'style="font-weight:750"':''}>${x}</span></li>`).join('');
+}
+function render(){
+ const c=document.getElementById('formContent');
+ document.getElementById('summaryPage').classList.add('hidden');
+ document.getElementById('wizardWorkspace').classList.remove('hidden');
+ renderChecklist();
+ let h='';
+ if(state.step===1){
+ h=commonHeader('Apply for Loan',1)+`<h2 class="section-title">Apply for Loan</h2>
+ ${field('What is the primary purpose of this loan?','purpose','e.g., Inventory restocking, payroll, rent, vendor payments')}
+ ${field('Loan Amount','amount','₦ e.g., ₦5,000,000',{type:'number'})}
+ <div class="field"><label>Duration</label><div class="inline-control"><input type="number" min="30" max="180" value="${esc(state.duration)}" oninput="setValue('duration',this.value)"><button class="btn btn-primary btn-small" onclick="checkRepayment()">Check Repayment</button></div><div class="hint">Enter a value between 30 and 180 days</div></div>
+ <div class="repayment"><span>Repayment amount</span><strong id="repaymentAmount">₦${formatMoney(0)}</strong><span style="font-size:12px">Enter amount and duration to see your repayment.</span></div>${actions(false,'Proceed')}`;
+ } else if(state.step===2){
+ h=commonHeader('Apply for Financing',2)+`<h2 class="section-title" style="font-size:16px">Contract Details</h2><div class="alert"><span class="symbol">●</span>Your business details will be autofilled from your pre-existing data</div>
+ ${field('Enter Counterparty','counterparty','Who awarded the contract?')}
+ ${field('Contract Type','contractType','Enter contract type')}
+ <div class="field"><label>Upload Contract Agreement <span class="req">*</span></label>${Array.from({length:state.contracts},(_,i)=>`<div class="upload-box"><div class="upload-icon">▧</div><div class="upload-copy"><b>${state.files['contract'+i]||'Upload signed contract'}</b><small>Must show key terms and dates</small></div><input id="file-contract${i}" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden onchange="fileSelected('contract${i}',this)"><button onclick="document.getElementById('file-contract${i}').click()">Upload</button></div>`).join('')}<div class="add-contract"><button onclick="state.contracts++;render()">＋ &nbsp;Add another contract agreement</button></div></div>
+ ${field('Contract Value','contractValue','₦ 0.00',{type:'number'})}
+ ${field('Contract execution period (in months)','execution','e.g., 3 months')}
+ ${upload('Upload Board Resolution','board','Shows board approval for loan application')}
+ <div class="alert" style="background:#f0f4ff;color:#111;align-items:flex-start"><input type="checkbox" id="privacy" style="margin-top:3px"> <span>By clicking the check box, you agree to the <u>Privacy Policy</u> and authorize Rex to securely review and store the uploaded documents for financing evaluation.</span></div>
+ ${actions(true)}`;
+ } else if(state.step===3){
+ h=commonHeader('Apply for Contract Financing',3)+`<h2 class="section-title" style="font-size:16px;margin-bottom:17px">Financial Info (Bank Statement)</h2>
+ <div class="tabs"><button class="tab ${state.bankTab==='account'?'active':''}" onclick="state.bankTab='account';render()">Account Details</button><button class="tab ${state.bankTab==='upload'?'active':''}" onclick="state.bankTab='upload';render()">Upload Bank Statement</button></div>
+ ${state.bankTab==='account'?`<div class="alert"><span class="symbol">●</span>We'll securely retrieve your bank statements via our partner system (MBS). This helps us verify your financial standing without any extra uploads.</div>
+ ${field('Bank Name','bank','Select a bank',{select:['Access Bank','First Bank','GTBank','United Bank for Africa','Zenith Bank','Fidelity Bank','Sterling Bank','Wema Bank']})}
+ ${field('Bank Account Number','account','Enter account number')}
+ ${field('Account Name','accountName','Auto-filled')}
+ ${field('Phone Number Associated with Account','phone','08012345678')}`:
+ `<p style="font-size:12px;margin:0 0 20px">Upload your bank statement directly and skip the MBS verification step.</p><div class="field"><label>Bank Statement</label><div class="inline-control"><input id="statementFile" type="file" accept=".pdf,.jpg,.png" onchange="fileSelected('statement',this)" style="font-size:12px"><span>⇧</span></div></div>`}
+ ${actions(true)}`;
+ } else if(state.step===4){
+ // Step four is a compact transitional acknowledgement because the provided flow jumps from 3 to 5.
+ h=commonHeader('Apply for Contract Financing',4)+`<h2 class="section-title" style="font-size:16px">Financial Information Confirmation</h2><div class="alert"><span class="symbol">●</span>Please confirm that the financial information and bank statement details provided are accurate before continuing.</div>
+ <div class="repayment" style="background:#f5f7ff;border-color:#dce5f8"><b style="color:var(--navy)">Bank details</b><p style="margin:10px 0 0">Bank: ${esc(state.bank||'Not selected')}<br>Account number: ${esc(state.account)}</p></div>${actions(true,'Continue')}`;
+ } else if(state.step===5){
+ h=commonHeader('Apply for Financing',5)+`<h2 class="section-title" style="font-size:16px;margin-bottom:16px">Guarantee Type</h2><div class="alert"><span class="symbol">●</span><span>To complete your approval, we require a guarantee to secure the facility. You can provide either a <b>Corporate Guarantee</b> or a <b>Personal Guarantee.</b></span></div>
+ <div class="guarantee-option ${state.guarantee==='personal'?'selected':''}" onclick="state.guarantee='personal';render()"><div><b>Personal Guarantee</b><small>A director personally guarantees the loan.</small></div><span class="radio"></span></div>
+ <div class="guarantee-option ${state.guarantee==='corporate'?'selected':''}" onclick="state.guarantee='corporate';render()"><div><b>Corporate Guarantee</b><small>A registered company guarantees the loan.</small></div><span class="radio"></span></div>
+ ${state.guarantee==='personal'?`<h3 style="color:var(--navy);font-weight:750;margin:27px 0">Personal Guarantee</h3>
+ ${field('Full Name','guarantorName','Jumia Athens')}
+ ${field('Email Address','guarantorEmail','jumia@gmail.com',{type:'email'})}
+ ${field('Phone Number','guarantorPhone','070398238934')}
+ ${field('Role in Business','guarantorRole','e.g. CEO, Director')}
+ ${upload('Upload Valid ID (NIN, Intl Passport, etc.)','validId','.pdf or .jpeg')}
+ <div class="field"><label>Upload Signed Guarantee Letter <span class="req">*</span></label><div class="upload-box"><div class="upload-icon" style="background:#f3b16d;color:white">▤</div><div class="upload-copy"><b style="color:var(--navy)">Download Template</b><small>Once signed, upload the completed guarantee below.</small></div><button class="btn-primary" style="background:var(--navy);color:white" onclick="alert('Guarantee template download started (demo).')">Download</button></div></div>
+ ${upload('Upload Signed Guarantee Letter','guaranteeLetter','.pdf or .jpeg')}`:
+ `<h3 style="color:var(--navy);font-weight:750;margin:27px 0">Corporate Guarantee</h3>
+ ${field('Company Name','companyName','Jumia')}
+ ${field('RC Number','rcNumber','RC1234567')}
+ ${field('Tax Identification Number','tin','707398238934')}
+ ${field('Business Address','businessAddress','775 Rolling Green Rd.')}
+ ${field('Name of Authorizing Director','directorName','Jumia Jux')}
+ ${field('Director’s Email','directorEmail','jumiajux@jumia.com',{type:'email'})}
+ <div class="field"><label>Upload Signed Guarantee Letter <span class="req">*</span></label><div class="upload-box"><div class="upload-icon" style="background:#f3b16d;color:white">▤</div><div class="upload-copy"><b style="color:var(--navy)">Download Template</b><small>Once signed, upload the completed guarantee below.</small></div><button class="btn-primary" style="background:var(--navy);color:white" onclick="alert('Guarantee template download started (demo).')">Download</button></div></div>
+ ${upload('Upload Signed Guarantee Letter','corporateGuarantee','.pdf or .jpeg')}`}
+ ${actions(true)}`;
+ } else if(state.step===6){
+ h=`<h1 class="page-title">Collateral Upload</h1><p class="sub-title" style="margin-top:28px">Step 6</p><div class="progress"><span style="width:100%"></span></div><h2 class="section-title" style="font-size:16px;margin-bottom:26px">Financial Info (Bank Statement)</h2>
+ <div class="alert"><span class="symbol">●</span>Upload documents of your proposed tangible collateral (e.g., vehicle, property, equipment). Receivables or LPOs are not accepted for this financing. All assets must be tangible and verifiable.</div>
+ ${field('Collateral Type','collateralType','e.g., Property, Equipment',{select:['Property','Equipment','Vehicle','Land','Other tangible asset']})}
+ ${field('Collateral Description','collateralDescription','Describe the property, equipment etc...',{textarea:true})}
+ ${upload('Upload Proof of Collateral','collateralProof','.pdf or .jpeg','Our internal valuation partner will assess the value of your collateral.')}
+ ${actions(true,'Submit Application')}`;
+ }
+ c.innerHTML=h;
+}
+function setValue(k,v){state[k]=v}
+function formatMoney(n){return Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function checkRepayment(){
+ const amount=Number(state.amount||0), days=Number(state.duration||0);
+ const estimate=amount*(1+0.03*(days/30));
+ document.getElementById('repaymentAmount').textContent='₦'+formatMoney(estimate);
+ document.getElementById('repaymentDetail').textContent=`For a loan of ₦${formatMoney(amount)} over ${days} days, your estimated repayment is ₦${formatMoney(estimate)}. This is an illustrative estimate.`;
+ document.getElementById('repaymentModal').classList.add('show');
+}
+function hideRepayment(){document.getElementById('repaymentModal').classList.remove('show')}
+function fileSelected(key,input){
+ if(input.files&&input.files[0]){state.files[key]=input.files[0].name;render();}
+}
+function validate(){
+ if(state.step===1){
+  if(!state.purpose.trim()){alert('Please enter the primary purpose of this loan.');return false}
+  if(!(Number(state.amount)>0)){alert('Please enter a valid loan amount.');return false}
+  if(Number(state.duration)<30||Number(state.duration)>180){alert('Duration must be between 30 and 180 days.');return false}
+ }
+ if(state.step===2){
+  if(!state.counterparty.trim()||!state.contractType.trim()||!state.contractValue||!state.execution){alert('Please complete all required contract details.');return false}
+  if(!state.files.contract0){alert('Please upload the signed contract agreement.');return false}
+ }
+ if(state.step===3&&state.bankTab==='account'&&!state.bank){alert('Please select a bank.');return false}
+ if(state.step===5){
+  if(state.guarantee==='personal'&&(!state.guarantorName||!state.guarantorEmail||!state.guarantorPhone||!state.guarantorRole||!state.files.validId||!state.files.guaranteeLetter)){alert('Please complete the personal guarantee details and upload the required documents.');return false}
+  if(state.guarantee==='corporate'&&(!state.companyName||!state.rcNumber||!state.tin||!state.businessAddress||!state.directorName||!state.directorEmail||!state.files.corporateGuarantee)){alert('Please complete the corporate guarantee details and upload the required document.');return false}
+ }
+ if(state.step===6&&(!state.collateralType||!state.collateralDescription||!state.files.collateralProof)){alert('Please complete the collateral details and upload proof of collateral.');return false}
+ return true;
+}
+function go(dir){
+ if(dir>0&&!validate())return;
+ if(state.step===6&&dir>0){document.getElementById('successModal').classList.add('show');return}
+ state.step=Math.max(1,Math.min(6,state.step+dir));render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeModal(){document.getElementById('successModal').classList.remove('show')}
+function openSummary(){
+ closeModal();document.getElementById('wizardWorkspace').classList.add('hidden');document.getElementById('summaryPage').classList.remove('hidden');
+ document.getElementById('sumAmount').textContent='₦'+formatMoney(state.amount);
+ document.getElementById('sumTenor').textContent=state.duration+' days';
+ document.getElementById('sumBank').textContent=state.bank||'-';
+ const docs=Object.entries(state.files).filter(([k,v])=>v).map(([k,v])=>`<div class="doc-row"><div class="doc-thumb">📄</div><div><div>${esc(k.replace(/([A-Z])/g,' $1').replace(/contract\d/,'Contract Agreement').replace(/([a-z])([A-Z])/g,'$1 $2'))}</div><small style="color:#999">${esc(v)}</small></div></div>`).join('');
+ document.getElementById('summaryDocs').innerHTML=docs||'<p style="color:#999">No documents uploaded.</p>';
+ window.scrollTo({top:0});
+}
+function showWizard(){document.getElementById('summaryPage').classList.add('hidden');document.getElementById('wizardWorkspace').classList.remove('hidden')}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+@extends('layouts.admin')
+
+@section('page-title')
+{{__('Project Dashboard')}}
+@endsection
+
+@push('page-script')
+<link href="/s3_uploader/file-uploader/file-uploader-gallery.min.css" rel="stylesheet">
+<script src="/s3_uploader/file-uploader/file-uploader.min.js"></script>
+<link rel="stylesheet" type="text/css" href="/css/jquery.datepick_v2.css">
+<script type="text/javascript" src="/include/js/jquery.plugin.js"></script>
+<script type="text/javascript" src="/include/js/jquery.datepick.min.js"></script>
+<script type="text/javascript" src="/include/js/jquery.numeric.js"></script>
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/bs/jszip-2.5.0/dt-1.10.21/b-1.6.3/b-flash-1.6.3/b-html5-1.6.3/b-print-1.6.3/fh-3.1.7/r-2.2.5/sc-2.0.2/datatables.min.css" />
+
+<script type="text/javascript" src="https://cdn.datatables.net/v/bs/jszip-2.5.0/dt-1.10.21/b-1.6.3/b-flash-1.6.3/b-html5-1.6.3/b-print-1.6.3/fh-3.1.7/r-2.2.5/sc-2.0.2/datatables.min.js"></script>
+
+@endpush
+
+@section('content')
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    @include('partials.search_bar')
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <h1>Upload Fixed Deposits from CSV file</h1>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        @if(session('bulk_upload_result'))
+        @php($bulkUploadResult = session('bulk_upload_result'))
+        <div class="alert {{ empty($bulkUploadResult['error_count']) ? 'alert-success' : 'alert-danger' }}">
+            <h4 class="text-bold" style="margin-top:0;">Bulk Upload Summary</h4>
+            <p style="margin-bottom:8px;">
+                <strong>Successful Rows:</strong> {{ number_format((int) ($bulkUploadResult['success_count'] ?? 0)) }}<br>
+                <strong>Error Rows:</strong> {{ number_format((int) ($bulkUploadResult['error_count'] ?? 0)) }}
+            </p>
+            @if(!empty($bulkUploadResult['fd_account_numbers']) && is_array($bulkUploadResult['fd_account_numbers']))
+            <p class="text-bold" style="margin-bottom:6px;">Fixed Deposit Account Numbers</p>
+            <div style="max-height:220px;overflow:auto;padding:10px;border:1px solid #ddd;">
+                <code>{{ implode(', ', $bulkUploadResult['fd_account_numbers']) }}</code>
+            </div>
+            @endif
+            @if(!empty($bulkUploadResult['errors']) && is_array($bulkUploadResult['errors']))
+            <p class="text-bold" style="margin-top:10px;margin-bottom:6px;">Errors</p>
+            <div style="max-height:260px;overflow:auto;padding:10px;border:1px solid #ddd;">
+                <ul style="margin-bottom:0;">
+                    @foreach($bulkUploadResult['errors'] as $bulkError)
+                    <li>{{ $bulkError }}</li>
+                    @endforeach
+                </ul>
+            </div>
+            @endif
+        </div>
+        @endif
+
+        <div class="box box-info">
+            <div class="box-header with-border">
+                <h3 class="box-title"><b>Step 1: Upload File</b></h3>
+            </div>
+            <div class="box-body">
+                <p>If you have loan Schedule data in an Excel or CSV file, you can import the data using this page.</p>
+
+                <h3>How to convert Excel file to CSV</h3>
+
+                <ul>
+                    <li>Open your excel file.</li>
+                    <li>Click on <b>File</b> and <b>Save as</b>.</li>
+                    <li>Select where you would like to save the file (like your desktop or a drive).<br>
+                        <img src="/images/save_as_csv.jpg">
+                    </li>
+                    <li>In the <b>File Name</b> area, name your document.</li>
+                    <li>In the <b>Save as Type</b> area, select <b>CSV(Comma Delimited)</b> from the pull down menu.<br>
+                        Besides CSV (comma delimited), there is CSV (Macintosh) and CSV (MS-DOS) formats available. Do not save the file as these formats.<br>
+                        <img src="/images/save_as_csv2.jpg">
+                    </li>
+                    <li>Click <b>Save</b>.</li>
+                    <li>You may receive one or two warning about the formatting of .csv, click <b>yes</b>.</li>
+                </ul>
+                <hr>
+
+
+                <h4 class="text-bold">Tips:</h4>
+                <ul>
+                    <li><a class="btn btn-primary btn-sm" href="/sample_file_bulk_fixed_deposit.csv" target="_blank">Download sample file</a></li>
+                    <li>Please delete commas and currency symbols from amounts.</li>
+                    <li>Dates must be in the <b>dd/mm/yyyy</b> format.</li>
+
+                </ul>
+                <div class="panel panel-default">
+                    <div class="panel-body bg-gray text-bold">Select the options that apply to all loans in the file:</div>
+                </div>
+                <form class="form-horizontal" method="post" enctype="multipart/form-data" id="bulk_upload_form">
+                    @csrf()
+                    <input type="hidden" name="bulk_upload_step" value="2">
+
+
+                    <div class="well">
+                        <h4 class="text-bold">Maximum Fields Allowed in File:</h4>
+                        If you select <b>No</b> above, you can upload a <u>maximum of 4,500 fields in 1 file</u>.<br><br>
+
+                        If you select <b>Yes</b> above, you can upload <u>approximately 180,000 fields (maximum of 3,000 rows) in 1 file</u>.
+                    </div>
+
+
+                    <div class="panel panel-default">
+                        <div class="panel-body bg-gray text-bold">Upload your file:</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-5 control-label">Is this Migration?</label>
+                        <div class="col-sm-6">
+                            <select class="form-control" required name="migration" id="migrationSelect">
+                                <option value="no" selected>No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                            <small>Yes means it won't debit customer account.</small>
+                        </div>
+                    </div>
+                    <input type="hidden" name="post_journal" id="postJournal" value="yes">
+
+                    <div class="form-group">
+                        <label for="csv_file" class="col-sm-5 control-label">Upload CSV File(.csv)</label>
+                        <div class="col-sm-7">
+                            <input type="file" id="csv_file" name="csv_file" required>
+                        </div>
+                    </div>
+                    <div class="box-footer">
+                        <button type="button" class="btn btn-default" onClick="parent.location='/loans/add_bulk_loans_csv'">Reset</button>
+                        <button type="submit" class="btn btn-info pull-right" data-loading-text="<i class='fa fa-spinner fa-spin '></i> Please Wait.">Go to Step 2</button>
+
+                        <script type="text/javascript">
+                            $('#bulk_upload_form').on('submit', function(e) {
+
+                                // Deferred: layouts/admin.blade.php also listens for 'submit' on every
+                                // form (bound at DOMContentLoaded, so it runs *after* this handler) and
+                                // reads event.submitter.disabled to detect a duplicate resubmission. If we
+                                // disable the button synchronously here, that check sees it as already-
+                                // disabled and cancels the first click via preventDefault() before any
+                                // request is sent. Deferring lets the global handler's check run first.
+                                setTimeout(() => {
+                                    $(this).find('button[type=submit]').prop('disabled', true);
+                                    $('.btn').prop('disabled', true);
+                                    $('.btn').button('loading');
+                                }, 0);
+                                return true;
+                            });
+                        </script>
+                    </div><!-- /.box-footer -->
+                </form>
+            </div>
+        </div>
+
+
+    </section>
+</div><!-- /.content-wrapper -->
+
+@endsection
+
+@push('script')
+<script src="/plugins/select2/select2.full.min.js"></script>
+<script src="/include/js/confirm_dialog1.js"></script>
+<!-- <script src="/include/js/analytics_live.js"></script> -->
+<!-- REQUIRED JS SCRIPTS -->
+<script type="text/javascript">
+    $(".numeric").numeric();
+    $(".positive").numeric({
+        negative: false
+    });
+    $(".positive-integer").numeric({
+        decimal: false,
+        negative: false
+    });
+    $(".negative-integer").numeric({
+        decimal: false,
+        negative: true
+    });
+    $(".decimal-2-places").numeric({
+        decimalPlaces: 2
+    });
+    $(".decimal-4-places").numeric({
+        decimalPlaces: 4
+    });
+    $("#remove").click(
+        function(e) {
+            e.preventDefault();
+            $(".numeric,.positive,.positive-integer,.decimal-2-places,.decimal-4-places").removeNumeric();
+        }
+    );
+</script>
+<script>
+    function enableDisableMethod() {
+        var inputLoanInterestMethod = document.getElementById("inputLoanInterestMethod").value;
+        if ((inputLoanInterestMethod == "flat_rate") || (inputLoanInterestMethod == "interest_only")) {
+            document.getElementById("inputInterestTypeFixed").disabled = false;
+        } else {
+            document.getElementById("inputInterestTypeFixed").disabled = true;
+            document.getElementById("inputInterestTypePercentage").checked = true;
+        }
+    }
+    enableDisableMethod();
+</script>
+<script>
+    $("#pre_loader").hide();
+</script>
+<script>
+    function syncPostJournal() {
+        var migration = document.getElementById('migrationSelect');
+        if (!migration) {
+            return;
+        }
+        var isMigration = migration.value === 'yes';
+        document.getElementById('postJournal').value = isMigration ? 'no' : 'yes';
+    }
+
+    document.addEventListener('change', function(e) {
+        if (e.target && e.target.id === 'migrationSelect') {
+            syncPostJournal();
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        syncPostJournal();
+    });
+</script>
+@endpush

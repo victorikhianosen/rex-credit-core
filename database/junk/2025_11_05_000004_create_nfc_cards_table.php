@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('nfc_cards', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('customer_id');
+            $table->string('card_id', 32)->unique();
+            $table->string('status')->default('active');
+            $table->string('pin_hash');
+            $table->unsignedInteger('pin_threshold')->default(2000);
+            $table->unsignedInteger('failed_pin_attempts')->default(0);
+            $table->timestamp('locked_until')->nullable();
+            $table->timestamps();
+
+            $table->index(['customer_id', 'status']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('nfc_cards');
+    }
+};
