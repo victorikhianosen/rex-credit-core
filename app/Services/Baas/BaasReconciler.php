@@ -143,6 +143,12 @@ class BaasReconciler
 
                 return ['result' => 'posted'];
 
+            case 'loan_disbursement_debit':
+                // Parent account was debited. Finish the job: credit the customer and book
+                // the loan — the same completion the webhook path triggers, in case that
+                // webhook never arrived.
+                return $this->loanCash->completeDisbursement((string) ($tx->request['loan_account_number'] ?? ''));
+
             case 'loan_disbursement':
                 // BaaS funded the wallet. The loan is booked only if the staff form was completed.
                 $loan = \App\Models\Loan::withoutGlobalScopes()->where('loan_account_number', $tx->request['loan_account_number'] ?? null)->first();

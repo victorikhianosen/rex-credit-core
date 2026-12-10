@@ -34,6 +34,9 @@ return [
     // BaasPartnerAdapter::sendMoney() and BaasReconciler::checkMaster()).
     'rex_bank_code' => env('BAAS_REX_BANK_CODE'),
     'cash_gl_coa_id' => env('BAAS_CASH_GL_COA_ID'),
+    // The account debited for every loan disbursement before the customer's wallet is
+    // credited — see LoanCashMovements::disburseViaParent().
+    'parent_account' => env('BAAS_REX_PARENT_ACCOUNT'),
     'parity_scope' => env('BAAS_PARITY_SCOPE'),
     'loans_via_baas' => (bool) env('BAAS_LOANS_VIA_BAAS', false),
     'loans_enabled_since' => env('BAAS_LOANS_ENABLED_SINCE'),

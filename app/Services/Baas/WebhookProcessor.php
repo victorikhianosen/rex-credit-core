@@ -26,6 +26,7 @@ class WebhookProcessor
     public function __construct(
         private InboundCreditPoster $poster,
         private BaasMovements $movements,
+        private LoanCashMovements $loanCash,
     ) {}
 
     /** @return array{status:string, note?:string} status is processed | ignored | failed | duplicate */
@@ -140,9 +141,15 @@ class WebhookProcessor
 
         // Do not trust the payload for money: ask BaaS, then act on the answer.
         try {
-            $this->movements->resolve($tx);
+            $tx = $this->movements->resolve($tx);
         } catch (BaasException $e) {
             return ['status' => 'failed', 'note' => $e->getMessage()];
+        }
+
+        // The parent-account debit just settled: finish the job immediately instead of
+        // waiting for the next scheduled reconciliation sweep.
+        if ($tx->type === 'loan_disbursement_debit' && $tx->status === BaasTransaction::SUCCEEDED) {
+            $this->loanCash->completeDisbursement((string) ($tx->request['loan_account_number'] ?? ''));
         }
 
         return ['status' => 'processed', 'note' => 'Settled an unknown movement.'];

@@ -44,6 +44,9 @@ use App\Exceptions\MultipleSavingsAccountsException;
 use App\Exceptions\NoSavingsAccountException;
 use App\Exceptions\SavingsAccountNotFoundException;
 use App\Services\LoanService;
+use App\Services\Baas\LoanCashMovements;
+use App\Services\Baas\Exceptions\BaasRejectedException;
+use App\Services\Baas\Exceptions\BaasException;
 use App\Services\SavingsAccountResolver;
 use App\Services\SavingsAccountService;
 use App\Services\QoreIdVerificationService;
@@ -3431,6 +3434,10 @@ class UserController extends Controller
                         'account_number' => $savings->account_number,
                     ]);
 
+                    $deferred = $this->disburseViaBaasOrDefer($request, $app, $savings);
+                    if ($deferred) {
+                        return $deferred;
+                    }
 
                     $done = $this->create_loan($request, $app->borrower_id);
                     // create_loan() returns a redirect on failure: don't save the application as approved.
@@ -3581,6 +3588,10 @@ class UserController extends Controller
                     'account_number' => $savings->account_number,
                 ]);
 
+                $deferred = $this->disburseViaBaasOrDefer($request, $app, $savings);
+                if ($deferred) {
+                    return $deferred;
+                }
 
                 $done = $this->create_loan($request, $app->borrower_id);
                 // create_loan() returns a redirect on failure: don't save the application as approved.
@@ -3650,6 +3661,61 @@ class UserController extends Controller
     private function openLoanStatusId(): int
     {
         return (int) (\App\Models\LoanStatus::where('name', 'Open')->value('id') ?: 21);
+    }
+
+    /**
+     * Whenever a loan is approved (Auditor, Audit Manager or Branch Manager), the money has
+     * to actually come from somewhere: debit Rex's own parent/BaaS account first, and only
+     * once that is confirmed credit the customer. Called right before create_loan().
+     *
+     *   - BaaS clearly refuses the debit: no loan, no customer credit, the approver sees
+     *     BaaS's own error message.
+     *   - BaaS clearly confirms it: credit the customer immediately and let the caller
+     *     proceed to create_loan(), exactly as before this feature existed.
+     *   - BaaS gives no clear answer: the approval is saved, but the loan isn't booked yet.
+     *     A webhook delivery or the scheduled BaaS reconciler (LoanCashMovements::
+     *     completeDisbursement()) finishes the job automatically once BaaS's status clears,
+     *     with no manual retry needed.
+     *
+     * Returns null to let the caller continue into create_loan() as normal, or a
+     * RedirectResponse to return immediately.
+     */
+    private function disburseViaBaasOrDefer(Request $request, LoanApplication $app, Savings $savings): ?\Illuminate\Http\RedirectResponse
+    {
+        $cash = app(LoanCashMovements::class);
+        if (! $cash->enabled()) {
+            return null;
+        }
+
+        $loanAccountNumber = (string) $request->input('loan_account_number');
+        $amount = (string) $request->input('loan_principal_amount');
+
+        $outcome = $cash->disburseViaParent($loanAccountNumber, $amount, $app->company_id, $request->all(), auth()->id());
+
+        if ($outcome['status'] === 'failed') {
+            return redirect()->back()->with('error', 'Loan was not disbursed: BaaS refused the transfer (' . ($outcome['message'] ?? 'unknown error') . ').');
+        }
+
+        if ($outcome['status'] === 'pending') {
+            $app->save();
+
+            return redirect('/borrowers/view_applications')->with('success', 'Loan approved. Disbursement is pending confirmation from BaaS and will complete automatically once confirmed.');
+        }
+
+        // Parent debit confirmed: credit the customer now, same as the manual Add Loan form does.
+        try {
+            app(LoanService::class)->fundDisbursement($request->all(), auth()->user(), $savings);
+        } catch (BaasRejectedException $e) {
+            return redirect()->back()->with('error', 'Loan was not disbursed: BaaS refused to fund the customer (' . $e->getMessage() . ').');
+        } catch (BaasException) {
+            // No clear answer on the customer-credit leg either: the parent debit is already
+            // confirmed, so this will complete the same way as a "pending" parent debit would.
+            $app->save();
+
+            return redirect('/borrowers/view_applications')->with('success', 'Loan approved. Disbursement is pending confirmation from BaaS and will complete automatically once confirmed.');
+        }
+
+        return null;
     }
 
     /**

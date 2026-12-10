@@ -5,7 +5,11 @@ namespace App\Services\Baas;
 use App\Models\BaasTransaction;
 use App\Models\Loan;
 use App\Models\Savings;
+use App\Models\User;
 use App\Services\Baas\Exceptions\BaasException;
+use App\Services\Baas\Exceptions\BaasRejectedException;
+use App\Services\Baas\Exceptions\BaasUnknownOutcomeException;
+use App\Services\LoanService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
@@ -14,6 +18,10 @@ use RuntimeException;
  * The real-money half of loan servicing: what the customer's BaaS wallet has to do for
  * every loan posting RexCredit makes in its books.
  *
+ *  parent debit  Rex's own parent/master account -> nothing yet, BEFORE the customer wallet is
+ *                touched. The reference is LDD-<loan account number>. Required so the money a
+ *                loan disburses actually comes from somewhere, instead of being created at the
+ *                customer's wallet out of thin air.
  *  disbursement  master -> wallet, BEFORE the loan is booked. The reference is
  *                LD-<loan account number>, so retrying the same form can never credit twice.
  *  collection    wallet -> master, right AFTER end of day has booked the repayment. End of
@@ -32,6 +40,124 @@ class LoanCashMovements
     public static function disbursementReference(string $loanAccountNumber): string
     {
         return 'LD-' . $loanAccountNumber;
+    }
+
+    public static function parentDebitReference(string $loanAccountNumber): string
+    {
+        return 'LDD-' . $loanAccountNumber;
+    }
+
+    /**
+     * Step one of disbursing a loan: debit Rex's own parent/master account for the amount
+     * about to be lent out. Must be called, and succeed, before the customer's wallet is
+     * credited — never the other way round.
+     *
+     * The stored $loanPayload is everything createSingleLoan() needs to book the loan later
+     * (array, not a Request — this call is also made from the webhook/reconciler, which have
+     * no request), so that if BaaS's answer is ambiguous, completeDisbursement() can finish
+     * the job later without the staff resubmitting anything.
+     *
+     * @return array{status:'funded'|'pending'|'failed', message?:string}
+     */
+    public function disburseViaParent(string $loanAccountNumber, string $amount, ?int $companyId, array $loanPayload, ?int $userId): array
+    {
+        if (! $this->enabled()) {
+            return ['status' => 'funded'];
+        }
+
+        $parentAccount = (string) config('baas.parent_account');
+        if ($parentAccount === '') {
+            return ['status' => 'failed', 'message' => 'BaaS parent account is not configured (BAAS_REX_PARENT_ACCOUNT).'];
+        }
+
+        $reference = self::parentDebitReference($loanAccountNumber);
+
+        try {
+            $this->movements->run(
+                [
+                    'reference' => $reference,
+                    'type' => 'loan_disbursement_debit',
+                    'account_number' => $parentAccount,
+                    'amount' => $amount,
+                    'company_id' => $companyId,
+                    'request' => [
+                        'loan_account_number' => $loanAccountNumber,
+                        'user_id' => $userId,
+                        'loan_payload' => $loanPayload,
+                    ],
+                ],
+                fn (BaasGateway $g) => $g->debit($parentAccount, $amount, $reference, 'Loan disbursement debit for ' . $loanAccountNumber),
+            );
+        } catch (BaasRejectedException $e) {
+            return ['status' => 'failed', 'message' => $e->getMessage()];
+        } catch (BaasUnknownOutcomeException) {
+            return ['status' => 'pending'];
+        }
+
+        return ['status' => 'funded'];
+    }
+
+    /**
+     * Once the parent debit is confirmed (synchronously, by webhook echo, or by the scheduled
+     * reconciler), finish the job: credit the customer and book the loan. Safe to call more
+     * than once for the same loan account number — every step here is idempotent.
+     *
+     * @return array{result:string, detail?:string}
+     */
+    public function completeDisbursement(string $loanAccountNumber): array
+    {
+        if ($loanAccountNumber === '') {
+            return ['result' => 'needs_attention', 'detail' => 'No loan account number on the parent-debit record.'];
+        }
+
+        if (Loan::withoutGlobalScopes()->where('loan_account_number', $loanAccountNumber)->exists()) {
+            return ['result' => 'posted', 'detail' => 'Loan already booked; nothing left to do.'];
+        }
+
+        $tx = BaasTransaction::where('reference', self::parentDebitReference($loanAccountNumber))->first();
+        if (! $tx || ! in_array($tx->status, [BaasTransaction::SUCCEEDED, BaasTransaction::POSTED], true)) {
+            return ['result' => 'waiting', 'detail' => 'Parent account debit is not yet confirmed.'];
+        }
+
+        $userId = $tx->request['user_id'] ?? null;
+        $loanPayload = $tx->request['loan_payload'] ?? null;
+        $user = $userId ? User::find($userId) : null;
+        if (! $user || ! $loanPayload) {
+            Log::critical('Cannot complete loan disbursement: missing stored payload or user', ['reference' => $tx->reference]);
+
+            return ['result' => 'needs_attention', 'detail' => 'Missing stored disbursement payload or user.'];
+        }
+
+        $savings = Savings::withoutGlobalScopes()->where('account_number', $loanPayload['account_number'] ?? null)->first();
+        if (! $savings) {
+            return ['result' => 'needs_attention', 'detail' => 'Savings account not found for this disbursement.'];
+        }
+
+        try {
+            app(LoanService::class)->fundDisbursement($loanPayload, $user, $savings);
+        } catch (BaasRejectedException $e) {
+            Log::critical('Parent account debited but customer credit was rejected by BaaS', [
+                'loan_account_number' => $loanAccountNumber, 'error' => $e->getMessage(),
+            ]);
+
+            return ['result' => 'needs_attention', 'detail' => 'Parent debited but customer credit failed: ' . $e->getMessage()];
+        } catch (BaasUnknownOutcomeException) {
+            return ['result' => 'waiting', 'detail' => 'Customer credit is not yet confirmed.'];
+        }
+
+        try {
+            DB::transaction(fn () => app(LoanService::class)->createSingleLoan($loanPayload, $user, $savings));
+        } catch (\Throwable $e) {
+            Log::critical('Customer wallet credited but loan booking failed', [
+                'loan_account_number' => $loanAccountNumber, 'error' => $e->getMessage(),
+            ]);
+
+            return ['result' => 'needs_attention', 'detail' => 'Customer credited but loan booking failed: ' . $e->getMessage()];
+        }
+
+        $this->movements->markPosted($tx);
+
+        return ['result' => 'posted', 'detail' => 'Loan booked.'];
     }
 
     /**
