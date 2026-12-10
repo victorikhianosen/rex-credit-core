@@ -89,6 +89,14 @@ class WebhookProcessor
         $source = trim((string) ($p['source_account_number'] ?? ''));
         $beneficiary = trim((string) ($p['beneficiary_account_number'] ?? ''));
 
+        // A transfer FROM our own parent/BaaS account (loan disbursement) is always our own
+        // call being echoed back, never new money arriving from outside — even though the
+        // beneficiary is also one of our own savings accounts, which the check below would
+        // otherwise treat as an inbound credit and book a second time.
+        if ($source !== '' && $source === (string) config('baas.parent_account')) {
+            return $this->echo($reference);
+        }
+
         $weOwn = fn (string $n) => $n !== '' && Savings::withoutGlobalScopes()->where('account_number', trim($n))->exists();
 
         // Money landed in one of our accounts: credit it. True whether the sender is another
@@ -146,9 +154,9 @@ class WebhookProcessor
             return ['status' => 'failed', 'note' => $e->getMessage()];
         }
 
-        // The parent-account debit just settled: finish the job immediately instead of
+        // The disbursement transfer just settled: book the loan immediately instead of
         // waiting for the next scheduled reconciliation sweep.
-        if ($tx->type === 'loan_disbursement_debit' && $tx->status === BaasTransaction::SUCCEEDED) {
+        if ($tx->type === 'loan_disbursement' && $tx->status === BaasTransaction::SUCCEEDED) {
             $this->loanCash->completeDisbursement((string) ($tx->request['loan_account_number'] ?? ''));
         }
 

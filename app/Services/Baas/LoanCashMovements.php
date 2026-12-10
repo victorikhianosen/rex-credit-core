@@ -18,12 +18,12 @@ use RuntimeException;
  * The real-money half of loan servicing: what the customer's BaaS wallet has to do for
  * every loan posting RexCredit makes in its books.
  *
- *  parent debit  Rex's own parent/master account -> nothing yet, BEFORE the customer wallet is
- *                touched. The reference is LDD-<loan account number>. Required so the money a
- *                loan disburses actually comes from somewhere, instead of being created at the
- *                customer's wallet out of thin air.
- *  disbursement  master -> wallet, BEFORE the loan is booked. The reference is
- *                LD-<loan account number>, so retrying the same form can never credit twice.
+ *  disbursement  one atomic internal transfer, Rex's own parent/BaaS account -> the
+ *                customer's wallet, BEFORE the loan is booked. The reference is
+ *                LD-<loan account number>, so retrying the same form can never credit twice,
+ *                and BaaS itself guarantees the parent account is debited exactly when (and
+ *                only when) the customer account is credited — there is no in-between state
+ *                where one happened and not the other.
  *  collection    wallet -> master, right AFTER end of day has booked the repayment. End of
  *                day posts inside per-loan database transactions, where a BaaS call must not
  *                go, so this follows the books by minutes and is swept up by reconciliation.
@@ -42,24 +42,20 @@ class LoanCashMovements
         return 'LD-' . $loanAccountNumber;
     }
 
-    public static function parentDebitReference(string $loanAccountNumber): string
-    {
-        return 'LDD-' . $loanAccountNumber;
-    }
-
     /**
-     * Step one of disbursing a loan: debit Rex's own parent/master account for the amount
-     * about to be lent out. Must be called, and succeed, before the customer's wallet is
-     * credited — never the other way round.
+     * Disburse a loan: one internal transfer from Rex's own parent/BaaS account straight to
+     * the customer's wallet. Must be called, and confirmed, before the loan is booked — never
+     * the other way round.
      *
-     * The stored $loanPayload is everything createSingleLoan() needs to book the loan later
-     * (array, not a Request — this call is also made from the webhook/reconciler, which have
-     * no request), so that if BaaS's answer is ambiguous, completeDisbursement() can finish
-     * the job later without the staff resubmitting anything.
+     * The optional $loanPayload/$userId are everything createSingleLoan() needs to book the
+     * loan later (plain arrays, not a Request — this is also called from the webhook/
+     * reconciler, which have no request); stored only when the caller can't book the loan in
+     * the same request (an ambiguous/no-answer outcome), so completeDisbursement() can finish
+     * the job later without anyone resubmitting anything.
      *
      * @return array{status:'funded'|'pending'|'failed', message?:string}
      */
-    public function disburseViaParent(string $loanAccountNumber, string $amount, ?int $companyId, array $loanPayload, ?int $userId): array
+    public function disburseViaParent(string $loanAccountNumber, Savings $savings, string $amount, ?int $companyId, ?array $loanPayload = null, ?int $userId = null): array
     {
         if (! $this->enabled()) {
             return ['status' => 'funded'];
@@ -70,23 +66,25 @@ class LoanCashMovements
             return ['status' => 'failed', 'message' => 'BaaS parent account is not configured (BAAS_REX_PARENT_ACCOUNT).'];
         }
 
-        $reference = self::parentDebitReference($loanAccountNumber);
+        $reference = self::disbursementReference($loanAccountNumber);
 
         try {
             $this->movements->run(
                 [
                     'reference' => $reference,
-                    'type' => 'loan_disbursement_debit',
-                    'account_number' => $parentAccount,
+                    'type' => 'loan_disbursement',
+                    'account_number' => $savings->account_number,
+                    'counterparty_account' => $parentAccount,
                     'amount' => $amount,
                     'company_id' => $companyId,
+                    'savings_id' => $savings->id,
                     'request' => [
                         'loan_account_number' => $loanAccountNumber,
                         'user_id' => $userId,
                         'loan_payload' => $loanPayload,
                     ],
                 ],
-                fn (BaasGateway $g) => $g->debit($parentAccount, $amount, $reference, 'Loan disbursement debit for ' . $loanAccountNumber),
+                fn (BaasGateway $g) => $g->internalTransfer($parentAccount, $savings->account_number, $amount, $reference, 'Loan disbursement for ' . $loanAccountNumber),
             );
         } catch (BaasRejectedException $e) {
             return ['status' => 'failed', 'message' => $e->getMessage()];
@@ -98,34 +96,38 @@ class LoanCashMovements
     }
 
     /**
-     * Once the parent debit is confirmed (synchronously, by webhook echo, or by the scheduled
-     * reconciler), finish the job: credit the customer and book the loan. Safe to call more
-     * than once for the same loan account number — every step here is idempotent.
+     * Once the transfer is confirmed (synchronously, by webhook echo, or by the scheduled
+     * reconciler), book the loan. Safe to call more than once for the same loan account
+     * number: every step here is idempotent, and does nothing once the loan already exists.
      *
      * @return array{result:string, detail?:string}
      */
     public function completeDisbursement(string $loanAccountNumber): array
     {
         if ($loanAccountNumber === '') {
-            return ['result' => 'needs_attention', 'detail' => 'No loan account number on the parent-debit record.'];
+            return ['result' => 'needs_attention', 'detail' => 'No loan account number on this disbursement record.'];
         }
 
         if (Loan::withoutGlobalScopes()->where('loan_account_number', $loanAccountNumber)->exists()) {
             return ['result' => 'posted', 'detail' => 'Loan already booked; nothing left to do.'];
         }
 
-        $tx = BaasTransaction::where('reference', self::parentDebitReference($loanAccountNumber))->first();
+        $tx = BaasTransaction::where('reference', self::disbursementReference($loanAccountNumber))->first();
         if (! $tx || ! in_array($tx->status, [BaasTransaction::SUCCEEDED, BaasTransaction::POSTED], true)) {
-            return ['result' => 'waiting', 'detail' => 'Parent account debit is not yet confirmed.'];
+            return ['result' => 'waiting', 'detail' => 'Disbursement transfer is not yet confirmed.'];
         }
 
         $userId = $tx->request['user_id'] ?? null;
         $loanPayload = $tx->request['loan_payload'] ?? null;
         $user = $userId ? User::find($userId) : null;
         if (! $user || ! $loanPayload) {
-            Log::critical('Cannot complete loan disbursement: missing stored payload or user', ['reference' => $tx->reference]);
-
-            return ['result' => 'needs_attention', 'detail' => 'Missing stored disbursement payload or user.'];
+            // The old manual "Add Loan" admin form funds via fundDisbursement() too, but
+            // never stores a payload/user here (it books the loan synchronously, same
+            // request) — nothing to auto-complete for that path; ask a human instead.
+            return [
+                'result' => 'needs_attention',
+                'detail' => 'Wallet was funded but no loan was booked. Submit the loan form again with the same loan account number (it will not fund twice), or return the funds.',
+            ];
         }
 
         $savings = Savings::withoutGlobalScopes()->where('account_number', $loanPayload['account_number'] ?? null)->first();
@@ -134,25 +136,13 @@ class LoanCashMovements
         }
 
         try {
-            app(LoanService::class)->fundDisbursement($loanPayload, $user, $savings);
-        } catch (BaasRejectedException $e) {
-            Log::critical('Parent account debited but customer credit was rejected by BaaS', [
-                'loan_account_number' => $loanAccountNumber, 'error' => $e->getMessage(),
-            ]);
-
-            return ['result' => 'needs_attention', 'detail' => 'Parent debited but customer credit failed: ' . $e->getMessage()];
-        } catch (BaasUnknownOutcomeException) {
-            return ['result' => 'waiting', 'detail' => 'Customer credit is not yet confirmed.'];
-        }
-
-        try {
             DB::transaction(fn () => app(LoanService::class)->createSingleLoan($loanPayload, $user, $savings));
         } catch (\Throwable $e) {
-            Log::critical('Customer wallet credited but loan booking failed', [
+            Log::critical('Customer wallet funded but loan booking failed', [
                 'loan_account_number' => $loanAccountNumber, 'error' => $e->getMessage(),
             ]);
 
-            return ['result' => 'needs_attention', 'detail' => 'Customer credited but loan booking failed: ' . $e->getMessage()];
+            return ['result' => 'needs_attention', 'detail' => 'Customer funded but loan booking failed: ' . $e->getMessage()];
         }
 
         $this->movements->markPosted($tx);
@@ -161,8 +151,9 @@ class LoanCashMovements
     }
 
     /**
-     * Credit the customer's wallet with what they receive (principal less upfront fees).
-     * Must be called outside any database transaction.
+     * Credit the customer's wallet with what they receive (principal less upfront fees), via
+     * an internal transfer from Rex's own parent account. Must be called outside any database
+     * transaction.
      *
      * @throws \App\Services\Baas\Exceptions\BaasRejectedException       BaaS refused: no loan should be created
      * @throws \App\Services\Baas\Exceptions\BaasUnknownOutcomeException no answer: retry with the same loan account number
@@ -173,6 +164,7 @@ class LoanCashMovements
             return null;
         }
 
+        $parentAccount = (string) config('baas.parent_account');
         $reference = self::disbursementReference($loanAccountNumber);
 
         return $this->movements->run(
@@ -180,12 +172,13 @@ class LoanCashMovements
                 'reference' => $reference,
                 'type' => 'loan_disbursement',
                 'account_number' => $savings->account_number,
+                'counterparty_account' => $parentAccount,
                 'amount' => $netAmount,
                 'company_id' => $companyId,
                 'savings_id' => $savings->id,
                 'request' => ['loan_account_number' => $loanAccountNumber],
             ],
-            fn (BaasGateway $g) => $g->credit($savings->account_number, $netAmount, $reference, 'Loan disbursement ' . $loanAccountNumber),
+            fn (BaasGateway $g) => $g->internalTransfer($parentAccount, $savings->account_number, $netAmount, $reference, 'Loan disbursement ' . $loanAccountNumber),
         );
     }
 

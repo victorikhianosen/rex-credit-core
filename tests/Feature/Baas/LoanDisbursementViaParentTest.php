@@ -3,22 +3,23 @@
 namespace Tests\Feature\Baas;
 
 use App\Models\BaasTransaction;
-use App\Models\Borrower;
 use App\Models\Loan;
 use App\Models\Savings;
 use App\Services\Baas\BaasGateway;
 use App\Services\Baas\BaasReconciler;
-use App\Services\Baas\Exceptions\BaasRejectedException;
 use App\Services\Baas\FakeBaasGateway;
 use App\Services\Baas\LoanCashMovements;
+use App\Services\Baas\WebhookProcessor;
+use Illuminate\Support\Facades\DB;
 use Tests\Concerns\RefreshesTestDatabase;
 use Tests\Support\Tenant;
 use Tests\TestCase;
 
 /**
- * Debit Rex's own BaaS parent account first, then credit the customer and book the loan —
- * never the other way round. Covers all three outcomes of the parent debit: refused,
- * confirmed immediately, and ambiguous (settled later by the webhook/reconciler path).
+ * One atomic BaaS internal transfer, Rex's own parent account -> the customer's wallet,
+ * confirmed before the loan is ever booked — never the other way round. Covers all three
+ * outcomes: refused, confirmed immediately, and ambiguous (settled later by the webhook or
+ * the scheduled reconciler, without crediting the customer twice).
  */
 class LoanDisbursementViaParentTest extends TestCase
 {
@@ -47,9 +48,14 @@ class LoanDisbursementViaParentTest extends TestCase
         $this->tenant = Tenant::create();
         $this->borrowerId = $this->tenant->borrower();
         $this->savingsId = $this->tenant->savings($this->borrowerId, 'Rex Channels', 0);
-        $this->savingsAccount = (string) \Illuminate\Support\Facades\DB::table('savings')->where('id', $this->savingsId)->value('account_number');
+        $this->savingsAccount = (string) DB::table('savings')->where('id', $this->savingsId)->value('account_number');
         $this->baas->openAccount('Test Customer', '0.00', $this->savingsAccount);
         $this->loanProductId = $this->tenant->loanProduct();
+    }
+
+    private function savings(): Savings
+    {
+        return Savings::withoutGlobalScopes()->find($this->savingsId);
     }
 
     private function payload(string $loanAccountNumber): array
@@ -82,50 +88,79 @@ class LoanDisbursementViaParentTest extends TestCase
         return app(LoanCashMovements::class);
     }
 
-    public function test_clear_baas_rejection_blocks_the_loan_and_surfaces_the_message(): void
+    public function test_clear_baas_rejection_blocks_the_loan_and_does_not_credit_the_customer(): void
     {
         $this->baas->rejectNext('INSUFFICIENT_BALANCE');
 
-        $outcome = $this->cash()->disburseViaParent('LN-REJECT-1', '40000', $this->tenant->companyId, $this->payload('LN-REJECT-1'), $this->tenant->user->id);
+        $outcome = $this->cash()->disburseViaParent('LN-REJECT-1', $this->savings(), '40000', $this->tenant->companyId, $this->payload('LN-REJECT-1'), $this->tenant->user->id);
 
         $this->assertSame('failed', $outcome['status']);
         $this->assertNotEmpty($outcome['message']);
         $this->assertFalse(Loan::withoutGlobalScopes()->where('loan_account_number', 'LN-REJECT-1')->exists());
-        $this->assertSame('0.00', Savings::withoutGlobalScopes()->find($this->savingsId)->available_balance);
+        $this->assertSame('0.00', $this->baas->balance($this->savingsAccount));
+        $this->assertSame('500000.00', $this->baas->balance(self::PARENT_ACCOUNT));
     }
 
-    public function test_clear_success_funds_immediately_and_lets_the_loan_be_booked(): void
+    public function test_clear_success_transfers_immediately_and_lets_the_loan_be_booked(): void
     {
         $loanAccountNumber = 'LN-OK-1';
-        $outcome = $this->cash()->disburseViaParent($loanAccountNumber, '40000', $this->tenant->companyId, $this->payload($loanAccountNumber), $this->tenant->user->id);
+        $outcome = $this->cash()->disburseViaParent($loanAccountNumber, $this->savings(), '40000', $this->tenant->companyId, $this->payload($loanAccountNumber), $this->tenant->user->id);
 
         $this->assertSame('funded', $outcome['status']);
+        $this->assertSame('460000.00', $this->baas->balance(self::PARENT_ACCOUNT));
+        $this->assertSame('40000.00', $this->baas->balance($this->savingsAccount));
 
-        app(\App\Services\LoanService::class)->fundDisbursement($this->payload($loanAccountNumber), $this->tenant->user, Savings::withoutGlobalScopes()->find($this->savingsId));
-
-        $loan = \Illuminate\Support\Facades\DB::transaction(fn () => app(\App\Services\LoanService::class)->createSingleLoan($this->payload($loanAccountNumber), $this->tenant->user, Savings::withoutGlobalScopes()->find($this->savingsId)));
+        $loan = DB::transaction(fn () => app(\App\Services\LoanService::class)->createSingleLoan($this->payload($loanAccountNumber), $this->tenant->user, $this->savings()));
 
         $this->assertNotNull($loan->id);
+        // Still exactly one transfer's worth — booking the loan must not move money again.
         $this->assertSame('460000.00', $this->baas->balance(self::PARENT_ACCOUNT));
         $this->assertSame('40000.00', $this->baas->balance($this->savingsAccount));
     }
 
-    public function test_ambiguous_outcome_defers_then_completes_automatically_once_resolved(): void
+    public function test_ambiguous_outcome_defers_then_completes_once_via_the_scheduled_reconciler(): void
     {
         $loanAccountNumber = 'LN-PENDING-1';
         $this->baas->dropResponseNext();
 
-        $outcome = $this->cash()->disburseViaParent($loanAccountNumber, '40000', $this->tenant->companyId, $this->payload($loanAccountNumber), $this->tenant->user->id);
+        $outcome = $this->cash()->disburseViaParent($loanAccountNumber, $this->savings(), '40000', $this->tenant->companyId, $this->payload($loanAccountNumber), $this->tenant->user->id);
         $this->assertSame('pending', $outcome['status']);
         $this->assertFalse(Loan::withoutGlobalScopes()->where('loan_account_number', $loanAccountNumber)->exists());
 
-        $tx = BaasTransaction::where('reference', LoanCashMovements::parentDebitReference($loanAccountNumber))->first();
+        $tx = BaasTransaction::where('reference', LoanCashMovements::disbursementReference($loanAccountNumber))->first();
         $this->assertSame(BaasTransaction::UNKNOWN, $tx->status);
+        // BaaS actually did the transfer even though the response was lost — proves
+        // "verify with BaaS before crediting" rather than blindly resending.
+        $this->assertSame('460000.00', $this->baas->balance(self::PARENT_ACCOUNT));
 
         config(['baas.reconcile_min_age_minutes' => 0, 'baas.reconcile_not_found_after_minutes' => 0]);
         $report = app(BaasReconciler::class)->reconcileMovements(0);
 
         $this->assertTrue(Loan::withoutGlobalScopes()->where('loan_account_number', $loanAccountNumber)->exists(), var_export($report, true));
+        // Exactly one transfer's worth: resolving + booking must never move money again.
+        $this->assertSame('460000.00', $this->baas->balance(self::PARENT_ACCOUNT));
+        $this->assertSame('40000.00', $this->baas->balance($this->savingsAccount));
+    }
+
+    public function test_ambiguous_outcome_completes_via_webhook_without_waiting_for_the_reconciler(): void
+    {
+        $loanAccountNumber = 'LN-WEBHOOK-1';
+        $this->baas->dropResponseNext();
+
+        $this->cash()->disburseViaParent($loanAccountNumber, $this->savings(), '40000', $this->tenant->companyId, $this->payload($loanAccountNumber), $this->tenant->user->id);
+        $this->assertFalse(Loan::withoutGlobalScopes()->where('loan_account_number', $loanAccountNumber)->exists());
+
+        $reference = LoanCashMovements::disbursementReference($loanAccountNumber);
+        $result = app(WebhookProcessor::class)->handle([
+            'event' => 'internal_transfer',
+            'reference' => $reference,
+            'source_account_number' => self::PARENT_ACCOUNT,
+            'beneficiary_account_number' => $this->savingsAccount,
+            'amount' => 40000,
+        ]);
+
+        $this->assertSame('processed', $result['status']);
+        $this->assertTrue(Loan::withoutGlobalScopes()->where('loan_account_number', $loanAccountNumber)->exists());
         $this->assertSame('460000.00', $this->baas->balance(self::PARENT_ACCOUNT));
         $this->assertSame('40000.00', $this->baas->balance($this->savingsAccount));
     }

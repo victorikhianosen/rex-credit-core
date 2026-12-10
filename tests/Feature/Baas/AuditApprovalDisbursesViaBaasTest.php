@@ -83,10 +83,13 @@ class AuditApprovalDisbursesViaBaasTest extends TestCase
         $response->assertSessionHasNoErrors();
         $response->assertRedirect();
 
-        $tx = BaasTransaction::where('type', 'loan_disbursement_debit')->latest()->first();
-        $this->assertNotNull($tx, 'No loan_disbursement_debit BaasTransaction row was created — the controller never called disburseViaBaasOrDefer().');
-        $this->assertSame(BaasTransaction::SUCCEEDED, $tx->status, (string) $tx->error_message);
-        $this->assertSame(self::PARENT_ACCOUNT, $tx->account_number);
+        $tx = BaasTransaction::where('type', 'loan_disbursement')->latest()->first();
+        $this->assertNotNull($tx, 'No loan_disbursement BaasTransaction row was created — the controller never called disburseViaBaasOrDefer().');
+        // POSTED, not just SUCCEEDED: create_loan() ran in the same request and
+        // markDisbursementPosted() closed the row once the loan was booked.
+        $this->assertSame(BaasTransaction::POSTED, $tx->status, (string) $tx->error_message);
+        $this->assertSame($savingsAccount, $tx->account_number);
+        $this->assertSame(self::PARENT_ACCOUNT, $tx->counterparty_account);
 
         $this->assertSame('460000.00', $this->baas->balance(self::PARENT_ACCOUNT), 'Parent account balance did not reduce.');
         $this->assertTrue(Loan::withoutGlobalScopes()->where('application_id', $appId)->exists());

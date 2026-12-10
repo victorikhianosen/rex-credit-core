@@ -143,25 +143,14 @@ class BaasReconciler
 
                 return ['result' => 'posted'];
 
-            case 'loan_disbursement_debit':
-                // Parent account was debited. Finish the job: credit the customer and book
-                // the loan — the same completion the webhook path triggers, in case that
-                // webhook never arrived.
-                return $this->loanCash->completeDisbursement((string) ($tx->request['loan_account_number'] ?? ''));
-
             case 'loan_disbursement':
-                // BaaS funded the wallet. The loan is booked only if the staff form was completed.
-                $loan = \App\Models\Loan::withoutGlobalScopes()->where('loan_account_number', $tx->request['loan_account_number'] ?? null)->first();
-                if ($loan) {
-                    $this->movements->markPosted($tx->forceFill(['loan_id' => $loan->id]));
-
-                    return ['result' => 'posted', 'detail' => 'Loan exists; row closed.'];
-                }
-
-                return [
-                    'result' => 'needs_attention',
-                    'detail' => 'Wallet was funded but no loan was booked. Submit the loan form again with the same loan account number (it will not fund twice), or return the funds.',
-                ];
+                // BaaS funded the wallet. If a loan already exists (the manual "Add Loan" form
+                // booked it in the same request), just close the row. Otherwise this was an
+                // automatic approval whose outcome was ambiguous at the time — finish the job
+                // now (the same completion the webhook path triggers, in case that never
+                // arrived either), falling back to "ask a human" only when there is nothing
+                // stored to complete it with.
+                return $this->loanCash->completeDisbursement((string) ($tx->request['loan_account_number'] ?? ''));
 
             default:
                 // Fees and other movement types: their own posting handlers arrive with those flows.
