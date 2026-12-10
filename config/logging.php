@@ -19,9 +19,11 @@ return [
         ],
 
         // Outbound calls to partner APIs and inbound BaaS webhooks (App\Support\ExternalApiLogger).
+        // Path must stay external-api.log: that's the daily-rotated name both the
+        // existing log history and the /my-logs viewer's glob expect.
         'external' => [
             'driver' => 'daily',
-            'path' => storage_path('logs/external.log'),
+            'path' => storage_path('logs/external-api.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'days' => env('LOG_DAILY_DAYS', 14),
             'replace_placeholders' => true,
