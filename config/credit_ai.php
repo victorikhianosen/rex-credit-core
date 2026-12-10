@@ -10,6 +10,8 @@
 
 return [
 
+    'enabled' => env('CREDIT_AI_ENABLED', true),
+
     'openrouter' => [
         'key' => env('OPENROUTER_API_KEY'),
     ],

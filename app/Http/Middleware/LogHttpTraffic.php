@@ -61,7 +61,7 @@ class LogHttpTraffic
     private function safeBody($response): mixed
     {
         $contentType = (string) $response->headers->get('Content-Type');
-        if (! str_contains($contentType, 'json') && ! str_contains($contentType, 'text')) {
+        if (! str_contains($contentType, 'json')) {
             return "[{$contentType}, not logged]";
         }
 
