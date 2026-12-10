@@ -16,6 +16,7 @@ class BusinessApplication extends Model
         'borrower_id',
         'state',
         'lga',
+        'city',
         'business_name',
         'cac_regno',
         'date_of_incorporation',

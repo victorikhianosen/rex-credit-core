@@ -196,7 +196,14 @@ class BusinessController extends Controller
         $draft = $this->resumeDraftIntoSession($slug, $flow);
         $multi = ($flow['steps'] ?? 2) > 2;
 
-        $route = match ($draft?->onboarding_step) {
+        // A draft saved before 'city' was persisted (or any other step-one field that's
+        // missing) can never get past step two's required-field validation, since step two
+        // has no way to re-collect step-one fields — send it back to step one instead of
+        // trapping the customer in an unrecoverable "field is required" loop.
+        $saved = session(self::ONBOARDING_DRAFT . $slug, []);
+        $missingStepOne = empty($saved['city']) || empty($saved['business_address']) || empty($saved['state']) || empty($saved['lga']);
+
+        $route = $missingStepOne ? 'portal.businesses.onboarding.step-one' : match ($draft?->onboarding_step) {
             'registration' => 'portal.businesses.onboarding.step-two',
             'directors' => 'portal.businesses.onboarding.directors',
             'documents' => $multi ? 'portal.businesses.onboarding.documents' : 'portal.businesses.onboarding.step-two',
