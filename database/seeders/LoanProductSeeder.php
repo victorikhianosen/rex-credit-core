@@ -42,6 +42,18 @@ class LoanProductSeeder extends Seeder
                 $product = new LoanProduct([
                     'loan_product_name' => $type,
                     'default_loan_interest' => self::DEFAULT_RATE,
+                    'interest_method' => 'flat_rate',
+                    'interest_type' => 'percentage',
+                    'loan_interest_period' => 'Month',
+                    'loan_duration_period' => 'Months',
+                    'minimum_loan_duration' => 1,
+                    'default_loan_duration' => 12,
+                    'maximum_loan_duration' => 60,
+                    'repayment_cycle' => 3,
+                    'default_number_of_repayments' => 12,
+                    'max_no_of_repayments' => 60,
+                    'decimal_places' => 'round_off_to_two_decimal',
+                    'repayment_order' => 'Interest,Principal,Fees,Penalty',
                 ]);
                 $product->company_id = $companyId;
                 $product->save();
