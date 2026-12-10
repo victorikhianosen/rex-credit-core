@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -420,7 +421,11 @@ class BusinessLoanService
             default => 'string',
         };
         if (($field['type'] ?? '') === 'select' && is_array($field['options'] ?? null)) {
-            $rules[] = 'in:' . implode(',', array_map(fn ($o) => str_replace(',', '', $o), $field['options']));
+            // Rule::in(), not a hand-built "in:a,b,c" string: an option containing its own
+            // comma (e.g. "Real Estate (C of O, Lagos Only)") breaks that string's own
+            // comma-separated parsing, and still wouldn't match the unmodified submitted
+            // value even after stripping commas from just the rule.
+            $rules[] = Rule::in($field['options']);
         }
         if (in_array($field['key'] ?? '', ['full_name', 'buyer_name', 'director_name'], true)) {
             // Letters, spaces, apostrophes and hyphens only — no digits (e.g. "Jean-Paul O'Brien").
