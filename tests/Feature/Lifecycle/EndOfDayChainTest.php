@@ -40,8 +40,9 @@ class EndOfDayChainTest extends TestCase
         $this->baas = new FakeBaasGateway();
         $this->baas->fundMaster('5000000.00');
         $this->baas->openAccount('Ada Obi', '0.00', self::ACCOUNT);
+        $this->baas->openAccount('Parent Account', '500000.00', '9601000015');
         $this->app->instance(BaasGateway::class, $this->baas);
-        config(['baas.loans_via_baas' => true, 'baas.loans_enabled_since' => now()->subDay()->toDateTimeString()]);
+        config(['baas.loans_enabled_since' => now()->subDay()->toDateTimeString(), 'baas.parent_account' => '9601000015']);
 
         $this->tenant = Tenant::create();
         $productId = $this->tenant->loanProduct();

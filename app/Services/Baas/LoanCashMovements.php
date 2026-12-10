@@ -34,7 +34,7 @@ class LoanCashMovements
 
     public function enabled(): bool
     {
-        return (bool) config('baas.loans_via_baas');
+        return (bool) config('baas.parent_account');
     }
 
     public static function disbursementReference(string $loanAccountNumber): string

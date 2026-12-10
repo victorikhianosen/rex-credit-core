@@ -38,7 +38,6 @@ return [
     // credited — see LoanCashMovements::disburseViaParent().
     'parent_account' => env('BAAS_REX_PARENT_ACCOUNT'),
     'parity_scope' => env('BAAS_PARITY_SCOPE'),
-    'loans_via_baas' => (bool) env('BAAS_LOANS_VIA_BAAS', false),
     'loans_enabled_since' => env('BAAS_LOANS_ENABLED_SINCE'),
 
 ];

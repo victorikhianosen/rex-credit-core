@@ -40,8 +40,9 @@ class LoanBaasWiringTest extends TestCase
         $this->baas = new FakeBaasGateway();
         $this->baas->fundMaster('5000000.00');
         $this->baas->openAccount('Ada Obi', '0.00', self::ACCOUNT);
+        $this->baas->openAccount('Parent Account', '500000.00', '9601000015');
         $this->app->instance(BaasGateway::class, $this->baas);
-        config(['baas.loans_via_baas' => true, 'baas.reconcile_min_age_minutes' => 0, 'baas.reconcile_not_found_after_minutes' => 0]);
+        config(['baas.reconcile_min_age_minutes' => 0, 'baas.reconcile_not_found_after_minutes' => 0, 'baas.parent_account' => '9601000015']);
 
         $this->tenant = Tenant::create();
         $this->productId = $this->tenant->loanProduct();

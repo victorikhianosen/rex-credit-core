@@ -41,9 +41,10 @@ class ApprovalChainTest extends TestCase
 
         $this->baas = new FakeBaasGateway();
         $this->baas->fundMaster('5000000.00');
+        $this->baas->openAccount('Parent Account', '500000.00', '9601000015');
         $this->app->instance(BaasGateway::class, $this->baas);
         $this->app->bind(VirtualAccountProviderInterface::class, BaasPartnerAdapter::class);
-        config(['baas.loans_via_baas' => true, 'virtualaccounts.default' => 'baas']);
+        config(['virtualaccounts.default' => 'baas', 'baas.parent_account' => '9601000015']);
 
         $this->tenant = Tenant::create([], null, 'Credit Manager');
         $this->creditManager = $this->tenant->user;

@@ -35,7 +35,7 @@ class AuditApprovalDisbursesViaBaasTest extends TestCase
         $this->baas->openAccount('Parent Account', '500000.00', self::PARENT_ACCOUNT);
         $this->app->instance(BaasGateway::class, $this->baas);
 
-        config(['baas.loans_via_baas' => true, 'baas.parent_account' => self::PARENT_ACCOUNT]);
+        config(['baas.parent_account' => self::PARENT_ACCOUNT]);
 
         $this->tenant = Tenant::create(roleName: 'Audit Department');
     }
